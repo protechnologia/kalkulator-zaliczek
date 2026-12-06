@@ -22,6 +22,7 @@ window.KZ = window.KZ || {};
     P.renderM01();
     P.renderM02();
     P.renderM03();
+    P.renderM05();                   // numer 05, na stronie przed M04 (cena = wejście doboru)
     renderM04Both();
 
     P.autosave();
@@ -49,6 +50,7 @@ window.KZ = window.KZ || {};
     requestAnimationFrame(() => {
       pendingSim = false;
       P.renderM02();                 // wskaźnik/prognoza zależą od danych M01
+      P.renderM05();                 // cena z M01 → wykres i scenariusz ceny
       renderM04Both();               // M03 (stawki) nie zależy od edycji komórek M01 → nie przebudowujemy
       P.autosave();
     });
@@ -66,6 +68,11 @@ window.KZ = window.KZ || {};
       m04View.value = P.state.m04View;
       m04View.addEventListener('change', () => { P.state.m04View = m04View.value; renderM04Both(); P.autosave(); });
     }
+
+    // --- M05: okno trendu ceny ciepła — zmienia P.getPrice w przyszłości, więc koszt
+    //     i dobór zaliczek (M04), wykres ceny w M02 i podpowiedzi cen w M01 → pełny P.update() ---
+    const m05Trend = document.getElementById('kz-m05-trend');
+    if (m05Trend) m05Trend.addEventListener('change', () => { P.state.priceTrendMonths = +m05Trend.value; P.update(); P.autosave(); });
 
     // --- M02: budynek + wybór wielkości + metoda prognozy ---
     const m02Bld = document.getElementById('kz-m02-building');

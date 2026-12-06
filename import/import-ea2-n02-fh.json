@@ -1,7 +1,7 @@
 {
   "app": "kalkulator-zaliczek",
   "version": "1.0.0",
-  "savedAt": "2026-12-06T11:29:44.757Z",
+  "savedAt": "2026-12-06T14:18:09.379Z",
   "state": {
     "medium": "CO",
     "building": "FI-4a",
@@ -35,7 +35,8 @@
     "m02HddP": 80,
     "cwuBasis": "intensity",
     "m04Building": "FI-4a",
-    "m04View": "co"
+    "m04View": "co",
+    "priceTrendMonths": 24
   },
   "records": [
     {

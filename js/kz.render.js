@@ -56,6 +56,30 @@ window.KZ = window.KZ || {};
     return 12;
   };
 
+  // Oś X miesięcy (M04, M05): numer miesiąca pod środkiem kolumny (co
+  // P._monthLabelStep) + pod spodem linia i rok grupujące ciąg miesięcy roku.
+  // months = [{year, month}], slot = szerokość kolumny. Zwraca fragment SVG.
+  P._monthAxis = function(fr, months, slot) {
+    const N = months.length, axisY = fr.padT + fr.ch;
+    const lstep = P._monthLabelStep(slot);
+    let out = '';
+    months.forEach((w, i) => {
+      if ((w.month - 1) % lstep !== 0) return;
+      const cx = fr.padL + i * slot + slot / 2;
+      out += `<text x="${cx.toFixed(2)}" y="${(axisY + 12).toFixed(2)}" text-anchor="middle" font-size="8">${w.month}</text>`;
+    });
+    let s = 0;
+    while (s < N) {
+      let e = s;
+      while (e + 1 < N && months[e + 1].year === months[s].year) e++;
+      const xL = fr.padL + s * slot + 3, xR = fr.padL + (e + 1) * slot - 3, cx = (xL + xR) / 2;
+      out += `<line x1="${xL.toFixed(2)}" y1="${(axisY + 19).toFixed(2)}" x2="${xR.toFixed(2)}" y2="${(axisY + 19).toFixed(2)}" stroke="var(--kz-border)" stroke-width="1"/>` +
+             `<text x="${cx.toFixed(2)}" y="${(axisY + 31).toFixed(2)}" text-anchor="middle" font-size="9.5" fill="var(--kz-text-1)">${months[s].year}</text>`;
+      s = e + 1;
+    }
+    return out;
+  };
+
   // Szkielet wykresu: zwraca {W,H,padL..,cw,ch,x,y,gridY,axes} dla osi
   // kategorialnej X (słupki/linie wg etykiet) i liniowej Y [yMin..yMax]
   // (opts.yMin, domyślnie 0 — ujemny zakres potrzebuje np. temperatura).

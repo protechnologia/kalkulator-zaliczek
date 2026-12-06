@@ -36,6 +36,11 @@
 .kz-controls.m02 .kz-label::before { background: var(--kz-amber); }
 .kz-controls.m04 .kz-label::before { background: var(--kz-lime); }   /* akcent Modułu 04 = zielony */
 #kz-m04-building:focus, #kz-m04-view:focus { border-color: var(--kz-lime); }
+#kz-m05-ctx { color: var(--kz-sky); }      /* akcent Modułu 05 = błękitny */
+.kz-controls.m05 .kz-label::before { background: var(--kz-sky); }
+#kz-m05-trend:focus { border-color: var(--kz-sky); }
+.kz-m05-hit { cursor: crosshair; }
+.kz-m05-hit:hover { fill: var(--kz-sky); fill-opacity: 0.14; }   /* podświetlenie miesiąca pod kursorem */
 .kz-chart-wrap { width: 100%; }
 .kz-chart {
   width: 100%;
@@ -178,6 +183,9 @@
 .kz-module-divider.lime   .dot { background: var(--kz-lime);   box-shadow: 0 0 8px var(--kz-lime); }
 .kz-module-divider.lime   .tag { color: var(--kz-lime); }
 .kz-module-divider.lime   .rule { background: linear-gradient(90deg, var(--kz-lime) 0%, transparent 100%); }
+.kz-module-divider.sky    .dot { background: var(--kz-sky);    box-shadow: 0 0 8px var(--kz-sky); }
+.kz-module-divider.sky    .tag { color: var(--kz-sky); }
+.kz-module-divider.sky    .rule { background: linear-gradient(90deg, var(--kz-sky) 0%, transparent 100%); }
 
 /* -------- SLIDER -------- */
 .kz-power-row { display: flex; align-items: center; gap: 14px; }

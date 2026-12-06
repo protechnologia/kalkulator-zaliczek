@@ -243,7 +243,8 @@ function build(cfg){
       m01From:{year:parseYM(cfg.from).y,month:parseYM(cfg.from).m},
       m01To:{year:lastY+1,month:12},
       m02Metric:'co_gj', m02Building:order[0], m02Method:'hdd', hddCity:'opole', m02HddP:80, cwuBasis:'intensity',
-      m04Building:m04Default, m04View:'co'
+      m04Building:m04Default, m04View:'co',
+      priceTrendMonths:0          // M05: okno trendu ceny (0 = bez trendu); configi nadpisują przez `state`
     }, cfg.state||{}),
     records:recordsOut, prices:sortObj(prices), temps:sortObj(temps), advances:sortObj(advances),
     areas:Object.fromEntries(order.filter(b=>b in areas).map(b=>[b,areas[b]]))

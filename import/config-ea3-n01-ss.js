@@ -15,6 +15,7 @@ module.exports = {
   to:   '2026-11',
   carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
   tariffPrices: require('./taryfa.js'), // ceny ciepła z taryfy na miesiące bez raportu (wspólne dla SM Opole)
+  state: { priceTrendMonths: 24 }, // M05: cena po ostatniej taryfie rośnie o tempo trendu cen z 24 mies. (założenie SM Opole)
   validateAgainst: 'import-ea3-n01-ss.json', // regresja: nowy build vs wersja na dysku (pomijane przy 1. buildzie)
   sources: [
     {
@@ -37,5 +38,4 @@ module.exports = {
       ],
     },
   ],
-  // state: { periodStartCO: 1, periodStartCWU: 1 }, // opcjonalne nadpisania stanu UI
 };

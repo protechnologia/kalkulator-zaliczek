@@ -25,7 +25,7 @@
       <div class="kz-subtitle">Planowanie zaliczek · Spółdzielnia Mieszkaniowa Opole</div>
     </div>
     <div class="kz-meta">
-      v1.2.0
+      v1.3.0
     </div>
   </div>
 
@@ -128,6 +128,34 @@
 
   <div id="kz-m03-matrix"></div>
 
+  <!-- ===== MODUŁ 05 — CENA CIEPŁA (scenariusz) — numer 05, ale wyświetlany PRZED M04
+       (cena jest wejściem doboru zaliczek) ===== -->
+  <div class="kz-module-divider sky" id="mod-05">
+    <div class="dot"></div>
+    <div class="tag"><span class="num">05 //</span> Cena ciepła — scenariusz</div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="kz-controls m05">
+    <div class="kz-controls-row four">
+      <div>
+        <div class="kz-label">Trend ceny z okresu</div>
+        <select class="kz-select" id="kz-m05-trend"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="kz-chart-section">
+    <div class="kz-chart-header">
+      <div class="kz-chart-title">Cena ciepła [zł/GJ] <span class="ctx" id="kz-m05-ctx">—</span></div>
+    </div>
+    <div class="kz-chart-wrap"><svg class="kz-chart" id="kz-m05-chart" viewBox="0 0 920 260" preserveAspectRatio="none"></svg></div>
+    <div class="kz-legend">
+      <span><i style="background:#38bdf8"></i> cena z raportów i taryfy (ciągła) · założenie (przerywana, skok co grudzień)</span>
+      <span><i style="background:#f59e0b"></i> trend cen z wybranego okresu (tło = okres; daje tylko roczne tempo)</span>
+    </div>
+  </div>
+
   <!-- ===== MODUŁ 04 — DOBÓR ZALICZEK ===== -->
   <div class="kz-module-divider lime" id="mod-04">
     <div class="dot"></div>
@@ -192,13 +220,14 @@
     <a href="#mod-01" class="kz-toc-item teal"><span class="dot"></span><span class="num">01</span><span class="lbl">Dane wejściowe</span></a>
     <a href="#mod-02" class="kz-toc-item amber"><span class="dot"></span><span class="num">02</span><span class="lbl">Symulacja zużycia</span></a>
     <a href="#mod-03" class="kz-toc-item violet"><span class="dot"></span><span class="num">03</span><span class="lbl">Zaliczki ustalone</span></a>
+    <a href="#mod-05" class="kz-toc-item sky"><span class="dot"></span><span class="num">05</span><span class="lbl">Cena ciepła</span></a>
     <a href="#mod-04" class="kz-toc-item lime"><span class="dot"></span><span class="num">04</span><span class="lbl">Dobór zaliczek</span></a>
   </nav>
 
   <!-- FOOTER -->
   <div class="kz-footer">
     <div class="status">EGIE.PL</div>
-    <div>KALKULATOR ZALICZEK · v1.2.0</div>
+    <div>KALKULATOR ZALICZEK · v1.3.0</div>
   </div>
 
 </div>
@@ -215,6 +244,7 @@
 <script src="js/kz.render.m02.js"></script>
 <script src="js/kz.render.m03.js"></script>
 <script src="js/kz.render.m04.js"></script>
+<script src="js/kz.render.m05.js"></script>
 <script src="js/kz.app.js"></script>
 </body>
 </html>

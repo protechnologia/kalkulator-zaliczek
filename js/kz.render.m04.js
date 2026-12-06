@@ -91,6 +91,9 @@ window.KZ = window.KZ || {};
         `<span><i style="background:${COST}"></i> skumulowany koszt (fakt + prognoza)</span>` +
         `<span><i style="background:${ADV}"></i> skumulowane zaliczki (ustalone + dobrane)</span>`;
     }
+    // założenie cenowe z Modułu 05 (tylko gdy aktywny trend) — wpływa na koszt „ogona"
+    const priceTxt = b && P.priceScenarioText ? P.priceScenarioText() : '';
+    if (priceTxt) ctxTxt += ` · ${priceTxt}`;
     if (ctx) ctx.textContent = ctxTxt;
 
     set('kz-m04-cost', P.fmt.pl0(stat.totalCost));
@@ -101,27 +104,9 @@ window.KZ = window.KZ || {};
   // ===== WSPÓLNE HELPERY RYSOWANIA =====
   const poly = pts => pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ');
 
-  // Etykiety osi X jak w Module 02: miesiąc pod kolumną (przy długim zakresie co
-  // 2./3./… miesiąc, zob. P._monthLabelStep) + linia/rok pod spodem.
-  function xAxis(fr, months, slot, x) {
-    const N = months.length, axisY = fr.padT + fr.ch;
-    const lstep = P._monthLabelStep(slot);
-    let out = '';
-    months.forEach((w, i) => {
-      if ((w.month - 1) % lstep !== 0) return;
-      out += `<text x="${x(i).toFixed(2)}" y="${(axisY + 12).toFixed(2)}" text-anchor="middle" font-size="8">${w.month}</text>`;
-    });
-    let s = 0;
-    while (s < N) {
-      let e = s;
-      while (e + 1 < N && months[e + 1].year === months[s].year) e++;
-      const xL = fr.padL + s * slot + 3, xR = fr.padL + (e + 1) * slot - 3, cx = (xL + xR) / 2;
-      out += `<line x1="${xL.toFixed(2)}" y1="${(axisY + 19).toFixed(2)}" x2="${xR.toFixed(2)}" y2="${(axisY + 19).toFixed(2)}" stroke="var(--kz-border)" stroke-width="1"/>` +
-             `<text x="${cx.toFixed(2)}" y="${(axisY + 31).toFixed(2)}" text-anchor="middle" font-size="9.5" fill="var(--kz-text-1)">${months[s].year}</text>`;
-      s = e + 1;
-    }
-    return out;
-  }
+  // Etykiety osi X jak w Module 02 — wspólny helper P._monthAxis (kz.render.js);
+  // etykiety miesięcy pod środkiem kolumny, czyli tam, gdzie x(i) w widokach M04.
+  const xAxis = (fr, months, slot) => P._monthAxis(fr, months, slot);
 
   // pionowy znacznik początku DOBORU („dobór →"). fi = indeks początku, slot, fr.
   // textY pozwala rozsunąć etykiety, gdy CO i CWU dobierają w różnych miesiącach.

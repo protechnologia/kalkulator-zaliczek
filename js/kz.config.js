@@ -15,7 +15,7 @@ window.KZ = window.KZ || {};
 (function(P) {
   'use strict';
 
-  P.VERSION = '1.2.0';
+  P.VERSION = '1.3.0';
 
   // 1 GJ = 277.78 kWh (stała fizyczna, gdyby była potrzebna do przeliczeń)
   P.KWH_PER_GJ = 1000 / 3.6;
@@ -107,7 +107,13 @@ window.KZ = window.KZ || {};
 
     // --- Moduł 04 (dobór zaliczek) ---
     m04Building: null,               // budynek pokazywany na wykresie (własny wybór M04; P.MERGED = wszystkie budynki łącznie)
-    m04View:     'co'                // widok wykresu (jednomedialny): adv_co|adv_cwu (zebrane zaliczki) | rate_co|rate_cwu (stawki) | co|cwu (koszt vs zaliczki)
+    m04View:     'co',               // widok wykresu (jednomedialny): adv_co|adv_cwu (zebrane zaliczki) | rate_co|rate_cwu (stawki) | co|cwu (koszt vs zaliczki)
+
+    // --- Moduł 05 (cena ciepła — scenariusz) ---
+    priceTrendMonths: 0              // okno trendu cen [mies.] (select #kz-m05-trend, P.PRICE_TREND_OPTIONS); 0 = bez trendu (cena stała)
   };
+
+  // Okna trendu ceny ciepła w Module 05 (0 = „Bez trendu").
+  P.PRICE_TREND_OPTIONS = [0, 12, 24, 36, 48, 60];
 
 })(window.KZ);

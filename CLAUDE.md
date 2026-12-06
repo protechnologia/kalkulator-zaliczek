@@ -10,7 +10,7 @@ serwera i bez frameworka**, uruchamiany bezpośrednio z `file://`.
 
 ## Uruchomienie i testowanie
 
-- Otwórz [kalkulator-zaliczek.v1.2.html](kalkulator-zaliczek.v1.2.html) w przeglądarce — to wszystko. Brak buildu, brak `npm`, brak dependencji.
+- Otwórz [kalkulator-zaliczek.v1.3.html](kalkulator-zaliczek.v1.3.html) w przeglądarce — to wszystko. Brak buildu, brak `npm`, brak dependencji.
 - Foldery `css/` i `js/` muszą leżeć obok pliku HTML.
 - Brak lintera — weryfikacja UI jest ręczna w przeglądarce (DevTools console).
 - **Samotest** (Node, bez frameworka): `node tests/hdd-selftest.js` — ładuje
@@ -30,7 +30,7 @@ serwera i bez frameworka**, uruchamiany bezpośrednio z `file://`.
    plik JS to IIFE `(function(P){ 'use strict'; ... })(window.KZ);` rozszerzające
    wspólny namespace `window.KZ`.
 2. **Sztywna kolejność ładowania skryptów** (zob. koniec pliku HTML):
-   `config → climate → data → estimate → persist → vendor/exceljs → xlsx → render → render.m01..m04 → app`.
+   `config → climate → data → estimate → persist → vendor/exceljs → xlsx → render → render.m01..m05 → app`.
    Nowy plik JS musi dostać `<script>` we właściwym miejscu tej kolejności.
 3. **Żadnych zewnętrznych bibliotek JS** — z **jednym wyjątkiem**: raport XLSX
    ([js/kz.xlsx.js](js/kz.xlsx.js)) używa zvendorowanej lokalnie kopii
@@ -54,8 +54,8 @@ serwera i bez frameworka**, uruchamiany bezpośrednio z `file://`.
 | [js/kz.persist.js](js/kz.persist.js) | Eksport/import JSON + best-effort autosave w `localStorage` |
 | [js/kz.xlsx.js](js/kz.xlsx.js) | Raport XLSX (`P.exportXLSX`/`P.buildXLSX`): 2 arkusze „Zaliczki CO/CWU", wiersze = budynki, kolumny = miesiące (od początku trwającego okresu rozliczeniowego) ze **stawkami** zaliczek (CO [zł/m²], CWU [zł/m³]). Jedyny konsument `window.ExcelJS` |
 | `vendor/exceljs.min.js` | Zvendorowana lokalnie kopia ExcelJS 4.4.0 (Apache-2.0, bundle UMD → global `window.ExcelJS`). Jedyna biblioteka JS w projekcie; ładowana przed `kz.xlsx.js` |
-| [js/kz.render.js](js/kz.render.js) | Wspólne helpery: formatery `P.fmt`, szkielet wykresów SVG (`_frame` przyjmuje `opts.fmtY` i `opts.yMin` — oś z wartościami ujemnymi, np. temperatura), `_monthLabelStep(slot)` — co który miesiąc podpisać na osi X (M02/M04; przy długim zakresie co 2./3./… miesiąc) |
-| [js/kz.render.m01..m04.js](js/) | Render poszczególnych modułów (01 dane, 02 zużycie — 9 wielkości, 03 macierz stawek zaliczek, 04 dobór zaliczek — select widoku: zebrane zaliczki / stawki / koszt vs zaliczki, każdy per medium CO/CWU) |
+| [js/kz.render.js](js/kz.render.js) | Wspólne helpery: formatery `P.fmt`, szkielet wykresów SVG (`_frame` przyjmuje `opts.fmtY` i `opts.yMin` — oś z wartościami ujemnymi, np. temperatura), `_monthLabelStep(slot)` — co który miesiąc podpisać na osi X (M02/M04/M05; przy długim zakresie co 2./3./… miesiąc), `_monthAxis(fr, months, slot)` — oś X miesięcy z latami (M04, M05) |
+| [js/kz.render.m01..m05.js](js/) | Render poszczególnych modułów (01 dane, 02 zużycie — 9 wielkości, 03 macierz stawek zaliczek, 04 dobór zaliczek — select widoku: zebrane zaliczki / stawki / koszt vs zaliczki, każdy per medium CO/CWU, 05 cena ciepła — scenariusz; **05 wyświetlany przed 04**) |
 | [js/kz.app.js](js/kz.app.js) | Orkiestracja: `P.update()`, `init()`, wszystkie listenery (ładowany OSTATNI) |
 | `css/kz.tokens / kz.layout / kz.components` | Tokeny (zmienne), layout, komponenty (jasny motyw) |
 | [tools/hdd-climate.js](tools/hdd-climate.js) | Generator `js/kz.climate.js` (Node, uruchamiany ręcznie przez dewelopera — NIE jest częścią aplikacji) |
@@ -75,7 +75,7 @@ M01 to **macierz**: wiersze = miesiące (w dół), kolumny = budynki (w bok). Je
 
 Pod spodem nadal żyje model `records[]`: komórka mapuje się na rekord CO (`gj`=GJ‑CO, `qty`=powierzchnia) i rekord CWU (`gj`=GJ‑CWU, `qty`=woda). Powierzchnia trzymana w `P.areas[building]` i synchronizowana z `qty` rekordów CO (zob. `P.setArea`). Jawny układ kolumn/wierszy żyje w `state.m01Cols` / `m01From` / `m01To`, leniwie zasiewany z danych przez `P.m01EnsureLayout()`. Dzięki temu Moduły 02–04 i estymacja działają bez zmian.
 
-**Cena ciepła** (jedna na miesiąc, klucz `"RRRR-MM"` w `P.prices`) ma regułę **carry-forward**: `P.getPrice(y,m)` przy braku jawnego wpisu zwraca najbliższą dostępną wartość **wcześniejszą** (gdy nic wcześniej nie ma → 0). `P.hasExplicitPrice` odróżnia wpis jawny od odziedziczonego — input w M01 pokazuje pusto dla dziedziczonych komórek, a odziedziczoną cenę podpowiada w `placeholder`.
+**Cena ciepła** (jedna na miesiąc, klucz `"RRRR-MM"` w `P.prices`) ma regułę **carry-forward**: `P.getPrice(y,m)` przy braku jawnego wpisu zwraca najbliższą dostępną wartość **wcześniejszą** (gdy nic wcześniej nie ma → 0). `P.hasExplicitPrice` odróżnia wpis jawny od odziedziczonego — input w M01 pokazuje pusto dla dziedziczonych komórek, a odziedziczoną cenę podpowiada w `placeholder`. Miesiące **po ostatnim jawnym wpisie** dostają dodatkowo założenie z Modułu 05 (skok co grudzień o tempo trendu — zob. niżej); przy „Bez trendu" działa sam carry-forward.
 
 **Temperatura zewnętrzna** (jedna na miesiąc, klucz `"RRRR-MM"` w `P.temps`, pole obok ceny w pierwszej kolumnie M01) to **pomiar, nie taryfa**: BEZ carry-forward (`P.getTemp` zwraca `null` przy braku wpisu), 0 i wartości ujemne są poprawne. Wchodzi do wykresu M02 (metryka `temp`) oraz do **sygnatury energetycznej HDD** i modelu miesięcy skrajnych IX/V (przy prognozie CO `'hdd'`: temperatury historyczne uczą model, a jawna temperatura przyszłego miesiąca nadpisuje klimatologię) — wtedy pośrednio wpływa też na koszt i dobór zaliczek w M04.
 
@@ -117,6 +117,17 @@ M03 to **macierz** o tym samym układzie co M01 (kolumny = budynki `P.m01ColBuil
 
 Miesięczną zaliczkę liczy `simulate()` (zob. Moduł 04): `stawka × driver`, gdzie driver to **powierzchnia budynku** dla CO i **zużycie wody danego miesiąca** (fakt lub prognoza „ogona") dla CWU. Wpisy z M03 są **ustalone** (nienaruszalne).
 
+## Moduł 05 — Cena ciepła (scenariusz)
+
+Numer **05**, ale na stronie wyświetlany **przed Modułem 04** (cena jest wejściem doboru zaliczek; kolejność w HTML i w `P.update()`). Cena zmienia się **skokami** (decyzje taryfowe ECO, kryzys 2022), więc jej przyszłość to **założenie użytkownika**, nie prognoza z danych — trend liniowy z różnych okien daje skrajnie różne wyniki (na danych SM Opole: 12 mies. +3,7%/rok, 48 mies. −1,2%, 60 mies. +5,8%), dlatego wykres pokazuje wprost, co się przyjmuje.
+
+- **Select** `#kz-m05-trend` (stan `state.priceTrendMonths`, opcje `P.PRICE_TREND_OPTIONS`): „Bez trendu" (0 — domyślnie, cena stała jak dawniej) albo okno 12/24/36/48/60 mies. Stary JSON bez klucza → `Object.assign` zostawia 0.
+- **Logika** (`P.priceTrend`, `P.priceScenario`, `P.getPrice` w [js/kz.data.js](js/kz.data.js)): OLS **jawnych** cen z okna (do ostatniego wpisu, ≥ 3 punkty, inaczej cena stała) daje **tylko roczne tempo** `r = nachylenie×12 / wartość prostej na końcu okna`. Poziom startowy = **ostatnia faktyczna cena** (prosta przez schodki zostaje w tyle za ostatnim skokiem — przedłużona dałaby cenę niższą od obowiązującej taryfy). Wzrost **skokiem w każdym grudniu** po ostatnim wpisie (`cena × (1+r)^k`, k = liczba grudni; rytm taryfy ECO — obowiązuje rok od 1 grudnia), zaokrąglony do 0,01 zł. Jawne ceny (raport, `import/taryfa.js`, wpis w M01) zawsze wygrywają. Założenie żyje w `P.state` (nie w `P.prices`), więc ponowne wczytanie importu go nie kasuje, a nowy raport z ceną automatycznie je „przesuwa".
+- **Wydajność:** `P.getPrice` woła scenariusz bardzo często → `P.priceScenario` jest zapamiętywany; unieważnia go zmiana okna, podmiana obiektu `P.prices` (wczytanie pliku, reset) i `P.setPrice`.
+- **Wykres** ([js/kz.render.m05.js](js/kz.render.m05.js)): cena schodkami (ciągła do ostatniego wpisu, przerywana dalej + kreska „założenie →" i lekkie tło), linia trendu na oknie z podpisem tempa, oś X = zakres M01 (wspólny helper `P._monthAxis`).
+- **Wpływ:** koszt „ogona" i dobór stawek w M04 (nagłówek M04 dopisuje założenie przez `P.priceScenarioText()`), raport XLSX, metryka „Cena ciepła" w M02, podpowiedzi cen w M01. Zmiana selecta → pełne `P.update()`; edycja ceny w M01 odświeża M05 w `requestSimRefresh()`.
+- Testy: sekcja 9 samotestu.
+
 ## Moduł 04 — Dobór zaliczek
 
 M04 dobiera „ogon" zaliczek i porównuje narastająco koszt (fakt + prognoza, amber) z zaliczkami (ustalone + dobrane, fiolet). Skumulowane serie (widoki `co`/`cwu`) **resetują się na początku każdego okresu rozliczeniowego** → wykres ma kształt **„ząbków"** (w obrębie okresu rosną, na granicy spadają do zera i liczą od nowa); `out.cum.period[]` trzyma indeks okresu per miesiąc (render rozbija łamane i wypełnienie na segmenty per okres), a sumy globalne (`totalCost`/`totalAdv`/`overshoot`) liczone są osobno. `simulate()` działa **na zakresie miesięcy z M01** (`P.m01Months()`), nie na `planMonths()`. Logika stawek:
@@ -149,4 +160,9 @@ Górny pasek kontekstu zredukowany do przycisków stanu (Wczytaj/Zapisz/Wyczyś�
 
 ## Uwaga o wersji
 
-Wersja `1.2.0` jest zapisana w **czterech** miejscach, które trzeba synchronizować przy bumpie: `P.VERSION` w [js/kz.config.js](js/kz.config.js), nagłówek/stopka w [kalkulator-zaliczek.v1.2.html](kalkulator-zaliczek.v1.2.html), tytuł w README oraz **nazwa pliku HTML** (`…v1.2.html` — odzwierciedla wersję `major.minor`; przy bumpie zmienić nazwę i wszystkie linki do niej w README/CLAUDE). Uwaga: zmiana nazwy łamie istniejące zakładki/linki do starej nazwy.
+Wersja `1.3.0` jest zapisana w **czterech** miejscach, które trzeba synchronizować przy bumpie: `P.VERSION` w [js/kz.config.js](js/kz.config.js), nagłówek/stopka w [kalkulator-zaliczek.v1.3.html](kalkulator-zaliczek.v1.3.html), tytuł w README oraz **nazwa pliku HTML** (`…v1.3.html` — odzwierciedla wersję `major.minor`; przy bumpie zmienić nazwę i wszystkie linki do niej w README/CLAUDE). Uwaga: zmiana nazwy łamie istniejące zakładki/linki do starej nazwy.
+
+## TODO
+
+- **Kalibracja temperatur: raporty vs klimatologia (Open-Meteo).** Temperatury z raportów (`P.temps` — uczą sygnaturę HDD i model IX/V) są średnio o **+0,8 °C wyższe** niż średnie miesięczne Open-Meteo, z których powstaje `P.CLIMATE` (porównanie 2020–2026, 76 miesięcy; per miesiąc od ok. +0,4 °C w IX–X do ok. +1,0 °C w I i III). Model uczy się więc na „cieplejszym termometrze", a prognozuje z „zimniejszego" → przy typowej pogodzie prognoza CO jest **zawyżona o ok. 7%** (zima: ok. 170 HDD/sezon × Σb ≈ 7 000 GJ/sezon w skali 12 grup SM Opole; IX/V: typowa temperatura niższa o 0,4–0,9 °C). Ślad w backteście (`tests/backtest-co.js`, decyzja grudniowa 2025: prognoza P50 wyżej niż z faktyczną pogodą, choć zima była chłodniejsza od przeciętnej); częściowo tłumaczy też zawyżenie P80 o 22–24% w latach 2022–2024.
+  Pomysł: generator zapisuje w `kz.climate.js` także średnie miesięczne z ostatnich lat; aplikacja liczy offset per miesiąc kalendarzowy z miesięcy wspólnych z `P.temps` i przesuwa o niego klimatologię (HDD i `shoulderTemp`) przed prognozą. Zweryfikować backtestem; po wdrożeniu wrócić do pytania, jaki zapas (P80?) przyjąć na 2027.

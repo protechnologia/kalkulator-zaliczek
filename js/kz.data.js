@@ -87,10 +87,13 @@ window.KZ = window.KZ || {};
     const k = P.ymKey(year, month);
     if (val === null || val === '' || isNaN(val)) delete P.prices[k];
     else P.prices[k] = +val;
+    scenarioMemo = null;                          // zmiana cen → przelicz scenariusz (M05)
   };
   // Cena dla (rok,mies.) z regułą carry-forward: jeśli brak jawnego wpisu,
   // dziurę wypełnia najbliższa dostępna wartość WCZEŚNIEJSZA. Gdy nic wcześniej
   // nie ma — 0. (Jawny wpis sprawdza P.hasExplicitPrice.)
+  // Miesiące PO ostatnim jawnym wpisie dostają dodatkowo założenie z Modułu 05
+  // (P.priceScenario): skok o roczne tempo trendu w każdym grudniu.
   P.getPrice = function(year, month) {
     const v = P.prices[P.ymKey(year, month)];
     if (v != null) return v;
@@ -101,7 +104,73 @@ window.KZ = window.KZ || {};
       const a = P.absM(yy, mm);
       if (a <= target && a > bestAbs) { bestAbs = a; best = P.prices[key]; }
     }
-    return best != null ? best : 0;
+    if (best == null) return 0;
+    const sc = P.priceScenario();
+    if (!sc || target <= sc.lastAbs) return best;
+    const k = decembersBetween(sc.lastAbs, target);
+    return k ? Math.round(best * Math.pow(1 + sc.rate, k) * 100) / 100 : best;
+  };
+
+  // ===== SCENARIUSZ CENY CIEPŁA (Moduł 05) =====
+  // Cena ma charakter „schodków" (decyzje taryfowe, kryzys 2022), więc nie da się
+  // jej wiarygodnie prognozować — przyszłość to ZAŁOŻENIE użytkownika:
+  //   • okno trendu state.priceTrendMonths (0 = bez trendu → cena stała, jak dawniej),
+  //   • trend liniowy (OLS) JAWNYCH cen z ostatnich N miesięcy (do ostatniego wpisu)
+  //     daje TYLKO TEMPO r = nachylenie×12 / wartość prostej na końcu okna;
+  //     poziom startowy = ostatnia faktyczna cena (prosta przez schodki zostaje
+  //     w tyle za ostatnim skokiem — przedłużona dałaby cenę niższą od taryfy),
+  //   • wzrost SKOKIEM raz w roku, w grudniu (rytm taryfy ECO: obowiązuje rok
+  //     od 1 grudnia) — płynny wzrost zawyżałby miesiące objęte już obowiązującą taryfą.
+  // Jawne ceny (raport, taryfa.js, wpis w M01) zawsze wygrywają; założenie
+  // wypełnia tylko miesiące po ostatnim jawnym wpisie i żyje w P.state, więc
+  // ponowne wczytanie importu go nie kasuje.
+  let scenarioMemo = null;
+  const decembersBetween = (a, b) => Math.floor((b + 1) / 12) - Math.floor((a + 1) / 12);   // grudnie w (a, b]
+
+  // Trend jawnych cen z okna N mies. (do ostatniego wpisu). Zwraca
+  // { rate, slopeYear, a, b, fromAbs, toAbs, lineEnd, n } (prosta: a + b·abs) albo null.
+  P.priceTrend = function(N) {
+    if (!(N > 0)) return null;
+    const pts = [];
+    let lastAbs = -Infinity;
+    for (const key in P.prices) {
+      const [yy, mm] = key.split('-').map(Number);
+      const a = P.absM(yy, mm);
+      if (a > lastAbs) lastAbs = a;
+      pts.push({ x: a, y: P.prices[key] });
+    }
+    const win = pts.filter(p => p.x > lastAbs - N && p.y > 0);
+    if (win.length < 3) return null;
+    const n = win.length;
+    const mx = win.reduce((q, p) => q + p.x, 0) / n, my = win.reduce((q, p) => q + p.y, 0) / n;
+    let num = 0, den = 0;
+    for (const p of win) { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; }
+    if (den === 0) return null;
+    const b = num / den, a = my - b * mx;
+    const lineEnd = a + b * lastAbs;
+    if (!(lineEnd > 0)) return null;
+    return { rate: b * 12 / lineEnd, slopeYear: b * 12, a, b, n, lineEnd,
+             fromAbs: Math.min.apply(null, win.map(p => p.x)), toAbs: lastAbs };
+  };
+
+  // Aktywny scenariusz: { N, rate, lastAbs, lastPrice, trend } albo null (bez trendu,
+  // brak cen, za mało punktów). Zapamiętywany — getPrice woła go bardzo często;
+  // unieważnia go zmiana okna, podmiana P.prices (wczytanie pliku) lub P.setPrice.
+  P.priceScenario = function() {
+    const N = +P.state.priceTrendMonths || 0;
+    if (!N) return null;
+    const nKeys = Object.keys(P.prices).length;
+    if (scenarioMemo && scenarioMemo.N === N && scenarioMemo.ref === P.prices && scenarioMemo.nKeys === nKeys) {
+      return scenarioMemo.val;
+    }
+    const tr = P.priceTrend(N);
+    let val = null;
+    if (tr) {
+      const ly = Math.floor(tr.toAbs / 12), lm = (tr.toAbs % 12) + 1;
+      val = { N, rate: tr.rate, lastAbs: tr.toAbs, lastPrice: P.prices[P.ymKey(ly, lm)], trend: tr };
+    }
+    scenarioMemo = { N, ref: P.prices, nKeys, val };
+    return val;
   };
   P.hasExplicitPrice = function(year, month) { return P.prices[P.ymKey(year, month)] != null; };
 

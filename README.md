@@ -1,4 +1,4 @@
-# Kalkulator zaliczek CO/CWU — v1.2.0
+# Kalkulator zaliczek CO/CWU — v1.3.0
 
 Planowanie miesięcznych zaliczek na centralne ogrzewanie (CO) i ciepłą wodę
 użytkową (CWU) dla budynków spółdzielni mieszkaniowej. Uruchamiany z `file://`
@@ -6,7 +6,7 @@ użytkową (CWU) dla budynków spółdzielni mieszkaniowej. Uruchamiany z `file:
 
 ## Uruchomienie
 
-Otwórz `kalkulator-zaliczek.v1.2.html` w przeglądarce. Folder `css/` i `js/`
+Otwórz `kalkulator-zaliczek.v1.3.html` w przeglądarce. Folder `css/` i `js/`
 muszą leżeć obok pliku HTML.
 
 ## Architektura
@@ -45,6 +45,7 @@ js/                             kolejność ładowania w HTML: config → climat
   kz.render.m02.js              Moduł 02 — zużycie (9 wielkości)
   kz.render.m03.js              Moduł 03 — macierz stawek zaliczek
   kz.render.m04.js              Moduł 04 — dobór zaliczek
+  kz.render.m05.js              Moduł 05 — cena ciepła (scenariusz; na stronie przed M04)
 docs/
   screenshot.png               zrzut ekranu (sekcja na końcu)
 import/
@@ -60,7 +61,7 @@ tools/
 vendor/
   exceljs.min.js               zvendorowana lokalnie kopia ExcelJS 4.4.0 (Apache-2.0) — raport XLSX
 CLAUDE.md                        wskazówki dla Claude Code przy edycji repo
-kalkulator-zaliczek.v1.2.html   strona główna (na końcu pliku — kolejność <script>)
+kalkulator-zaliczek.v1.3.html   strona główna (na końcu pliku — kolejność <script>)
 README.md                        ten plik
 ```
 
@@ -121,6 +122,16 @@ miesiące, kolumny = budynki): w każdej komórce stawka jednostkowa CO [zł/m²
 i CWU [zł/m³]. To te stawki, których kalkulator **nie zmienia** — traktuje je
 jako narzucone z góry i dobiera tylko brakujący „ogon" późniejszych miesięcy
 (Moduł 04).
+
+**Cena ciepła w przyszłości** (miesiące po ostatniej wpisanej cenie) to
+założenie z **Modułu 05** — na stronie stoi przed Modułem 04, bo jest jego
+wejściem. Cena zmienia się skokami (decyzje taryfowe), więc kalkulator jej nie
+„prognozuje": domyślnie („Bez trendu") trzyma ostatnią cenę. Można wybrać okno
+12–60 miesięcy — trend liniowy cen z tego okna daje roczne tempo, a cena rośnie
+od ostatniej faktycznej **skokiem w każdym grudniu** (rytm taryfy, która
+obowiązuje rok). Wykres pokazuje historię, linię trendu i przyjętą przyszłość,
+bo wynik mocno zależy od okna. Ceny wpisane (z raportów, z `import/taryfa.js`,
+ręcznie w Module 01) zawsze mają pierwszeństwo przed założeniem.
 
 ## Metody prognozy zużycia
 

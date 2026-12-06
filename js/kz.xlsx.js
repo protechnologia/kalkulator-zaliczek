@@ -35,8 +35,9 @@
    stawki „ogona" mają lekko zielone tło; stawki USTALONE w M03 zostają bez tła.
    Raport ŚLEDZI tryb
    rozliczenia z M04 (P.state.m04Building):
-     • tryb łączny (sentinel P.MERGED) → jeden wspólny dobór na sumie budynków,
-       więc TA SAMA stawka wpisywana jest w każdym wierszu;
+     • tryb łączny (sentinel P.MERGED) → jeden wspólny dobór na sumie budynków:
+       miesiące DOBRANE mają tę samą stawkę w każdym wierszu, a miesiące USTALONE
+       prawdziwą stawkę każdego budynku z M03 (nie średnią implikowaną);
      • tryb per budynek → każdy budynek bilansuje własny okres (osobna symulacja),
        stawki w wierszach mogą się różnić.
 
@@ -106,14 +107,35 @@ window.KZ = window.KZ || {};
   }
 
   // Macierz stawek per budynek, dosunięta do okna raportu: cells[b][j] = {rate,fixed}|null.
-  // Tryb rozliczenia z M04: łączny (wszystkie budynki jako jedna jednostka) → jeden
-  // wspólny dobór, więc TA SAMA stawka w każdym wierszu; w przeciwnym razie każdy
-  // budynek bilansuje własny okres (osobna symulacja).
+  // Tryb rozliczenia z M04:
+  //   • łączny (wszystkie budynki jako jedna jednostka) → miesiące USTALONE: prawdziwa
+  //     stawka KAŻDEGO budynku z M03 (z carry-forward, jak w simulate); miesiące DOBRANE:
+  //     wspólna stawka doboru, ta sama w każdym wierszu. NIE bierzemy sim.months[i].rate
+  //     części ustalonej — w trybie łącznym to stawka IMPLIKOWANA (średnia ważona driverem,
+  //     np. wodą dla CWU), która przy różnych stawkach budynków pływa z miesiąca na miesiąc
+  //     i nie jest niczyją stawką (dla grup ze wspólną stawką wynik się nie zmienia);
+  //   • per budynek → każdy budynek bilansuje własny okres (osobna symulacja).
   function collectCells(med, buildings, win) {
     const merged = P.state.m04Building === P.MERGED && buildings.length;
-    const mergedSim = merged ? P.simulate(P.MERGED, med) : null;
+    if (merged) {
+      const sim = P.simulate(P.MERGED, med);
+      return buildings.map(b => {
+        let carry = null;
+        const own = sim.months.map(mo => {               // stawka budynku z carry-forward od początku M01
+          const v = P.getAdvance(b, med, mo.year, mo.month);
+          if (v != null) carry = v;
+          return carry;
+        });
+        return win.idx.map(i => {
+          const mo = sim.months[i];
+          if (!mo) return null;
+          if (mo.fixed) return own[i] != null ? { rate: own[i], fixed: true } : null;
+          return mo.rate != null ? { rate: mo.rate, fixed: false } : null;
+        });
+      });
+    }
     return buildings.map(b => {
-      const sim = mergedSim || P.simulate(b, med);
+      const sim = P.simulate(b, med);
       return win.idx.map(i => {
         const mo = sim.months[i];
         return (mo && mo.rate != null) ? { rate: mo.rate, fixed: mo.fixed } : null;

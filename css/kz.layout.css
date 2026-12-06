@@ -160,6 +160,7 @@ html, body { overflow-anchor: none; }
 .kz-toc-item.amber  .dot { background: var(--kz-amber); }
 .kz-toc-item.violet .dot { background: var(--kz-violet); }
 .kz-toc-item.lime   .dot { background: var(--kz-lime); }
+.kz-toc-item.sky    .dot { background: var(--kz-sky); }
 
 .kz-toc-toggle {
   position: fixed;

@@ -71,6 +71,7 @@ module.exports = {
   carryAdvanceTo: '2026-12',           // opcjonalnie: powiel ostatnią stawkę na miesiące po `to`
                                        // (trwający miesiąc bez raportu) — tylko advances
   tariffPrices: require('./taryfa.js'), // opcjonalnie: ceny ciepła z taryfy na miesiące bez raportu
+  state: { priceTrendMonths: 24 },     // opcjonalnie: nadpisania stanu UI — tu okno trendu ceny (M05)
   validateAgainst: 'import-xxx.json',  // opcjonalnie: regresja nowego buildu vs wersja na dysku
   mergedAdvances: true,                // opcjonalnie: grupa rozliczana WSPÓLNĄ stawką →
                                        // domyślny wybór M04 = „Łącznie (wszystkie budynki)"
@@ -81,7 +82,6 @@ module.exports = {
         // { name: 'ZA-7', id: '7', street: 'Zawiszaków' }, // street = fragment R12, gdy id się powtarza
     ]},
   ],
-  // state: { periodStartCO: 1 },        // opcjonalne nadpisania state UI
 };
 ```
 
@@ -108,6 +108,13 @@ pliku [`taryfa.js`](taryfa.js), a configi robią `tariffPrices: require('./taryf
 taryfa = nowy wpis w `taryfa.js` + przebudowa importów. Kalkulator dobiera tylko **składnik
 zmienny** zaliczek (koszt = GJ × cena ciepła); opłata za moc i nośnik są poza nim — w
 `taryfa.js` zapisane tylko informacyjnie.
+
+**`state`** (opcjonalna): nadpisania stanu UI zapisywanego w pliku importu (`Object.assign` na
+domyślnym stanie silnika). Wszystkie 12 configów SM Opole ustawiają `state: { priceTrendMonths: 24 }`
+— założenie cenowe Modułu 05: po ostatniej cenie (raport/taryfa) cena rośnie skokiem co grudzień
+o roczne tempo trendu cen z ostatnich 24 miesięcy (domyślnie silnika: 0 = bez trendu). Okno
+24 mies. obejmuje lata po kryzysie (2025–2026), bez szczytu 2023 i skoku 2022. Użytkownik może
+je zmienić w aplikacji (select w M05); ponowne wczytanie importu przywraca wartość z configu.
 
 ### Kluczowe zasady
 

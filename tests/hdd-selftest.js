@@ -17,7 +17,9 @@
         (fakt i prognoza), simulate (kwoty ustalone + dobór zerujący saldo),
      8. miesiące skrajne IX/V — model E = a + b·T: fit, jawna i typowa
         temperatura (bez percentyla), dolna granica, fallback na średnią,
-        metoda 'trend', klimatologia shoulderTemp, ścieżka do monthCell.
+        metoda 'trend', klimatologia shoulderTemp, ścieżka do monthCell,
+     9. scenariusz ceny ciepła (M05): trend z okna, skok co grudzień od
+        ostatniej ceny, jawny wpis wygrywa, za mało cen → cena stała.
 
    Wynik: PASS/FAIL per test; exit code ≠ 0 przy jakiejkolwiek porażce.
    ========================================================= */
@@ -284,6 +286,50 @@ if (city) {
   check('klimat: shoulderTemp IX 12–19 °C, V 11–18 °C', st[9] > 12 && st[9] < 19 && st[5] > 11 && st[5] < 18, JSON.stringify(st));
   check('klimat: shoulderYears ≥ 10 lat', sy[9] >= 10 && sy[5] >= 10, JSON.stringify(sy));
 }
+
+// ---------- 9. Scenariusz ceny ciepła (Moduł 05) ----------
+// Ceny: 2025 = 100, I–XI 2026 = 110, XII 2026 = 120 (ostatni jawny wpis).
+P.prices = {};
+for (let m = 1; m <= 12; m++) P.prices[P.ymKey(2025, m)] = 100;
+for (let m = 1; m <= 11; m++) P.prices[P.ymKey(2026, m)] = 110;
+P.prices[P.ymKey(2026, 12)] = 120;
+const r2 = v => Math.round(v * 100) / 100;
+
+P.state.priceTrendMonths = 0;
+check('cena: bez trendu → scenariusz null, cena stała (XII 2027 = 120)',
+      P.priceScenario() === null && P.getPrice(2027, 12) === 120);
+
+// niezależny OLS na oknie 12 mies. (I–XII 2026) → oczekiwane roczne tempo
+const winP = []; for (let m = 1; m <= 12; m++) winP.push({ x: P.absM(2026, m), y: P.prices[P.ymKey(2026, m)] });
+const mxP = winP.reduce((q, p) => q + p.x, 0) / 12, myP = winP.reduce((q, p) => q + p.y, 0) / 12;
+let nP = 0, dP = 0; winP.forEach(p => { nP += (p.x - mxP) * (p.y - myP); dP += (p.x - mxP) ** 2; });
+const bP = nP / dP, endP = myP + bP * (P.absM(2026, 12) - mxP), rateExp = bP * 12 / endP;
+
+P.state.priceTrendMonths = 12;
+const sc12 = P.priceScenario();
+check('cena: trend 12 mies. — tempo jak niezależny OLS', !!sc12 && near(sc12.rate, rateExp, 1e-12) && sc12.rate > 0,
+      sc12 && `r=${sc12.rate} vs ${rateExp}`);
+check('cena: historia bez zmian (VI 2026 = 110)', P.getPrice(2026, 6) === 110);
+check('cena: do XI 2027 cena stała (taryfa obowiązuje rok)', P.getPrice(2027, 1) === 120 && P.getPrice(2027, 11) === 120);
+check('cena: skok w XII 2027 = 120·(1+r)', P.getPrice(2027, 12) === r2(120 * (1 + rateExp)), `p=${P.getPrice(2027, 12)}`);
+check('cena: VI 2028 = poziom z XII 2027', P.getPrice(2028, 6) === P.getPrice(2027, 12));
+check('cena: XII 2028 = 120·(1+r)²', P.getPrice(2028, 12) === r2(120 * (1 + rateExp) ** 2), `p=${P.getPrice(2028, 12)}`);
+
+// jawny wpis wygrywa i przesuwa „ostatnią cenę"; w nowym oknie 1 punkt → za mało → cena stała
+P.setPrice(2027, 12, 130);
+check('cena: jawny wpis wygrywa (XII 2027 = 130)', P.getPrice(2027, 12) === 130);
+check('cena: < 3 ceny w oknie → bez założenia (XII 2028 = 130)', P.priceScenario() === null && P.getPrice(2028, 12) === 130);
+P.setPrice(2027, 12, null);
+check('cena: usunięcie wpisu przywraca scenariusz', P.getPrice(2027, 12) === r2(120 * (1 + rateExp)));
+
+// dłuższe okno → inne tempo (24 mies.: 100 → 120); podmiana P.prices unieważnia pamięć
+P.state.priceTrendMonths = 24;
+const sc24 = P.priceScenario();
+check('cena: okno 24 mies. daje inne tempo niż 12', !!sc24 && sc24.rate > 0 && !near(sc24.rate, rateExp, 1e-6),
+      sc24 && `r24=${sc24.rate}, r12=${rateExp}`);
+P.prices = { [P.ymKey(2026, 12)]: 120 };
+check('cena: nowe P.prices → scenariusz liczony od nowa (1 cena → null)', P.priceScenario() === null);
+P.state.priceTrendMonths = 0;
 
 // ---------- wynik ----------
 console.log(failed ? `\n${failed} TEST(ÓW) NIE PRZESZŁO` : '\nWSZYSTKIE TESTY PRZESZŁY');
