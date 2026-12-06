@@ -7,7 +7,8 @@
    koszty zł, cena ciepła zł/GJ, temperatura zewn. °C (może być ≤ 0 —
    oś z yMin, słupki w dół od wyróżnionej linii zera; prognoza „ogona"
    tylko przy metodzie CO 'hdd': temperatura zakładana przez sygnaturę,
-   paź–kwi z odwrócenia HDD, maj–wrz celowo puste — zob. P.tempForecast).
+   paź–kwi z odwrócenia HDD, IX/V typowa z klimatologii, VI–VIII celowo
+   puste — zob. P.tempForecast).
    Oś X = miesiące (zakres M01), jeden słupek na miesiąc.
    Miesiące prognozowane (pusty „ogon" po ostatnim miesiącu z danymi)
    rysowane są jaśniej i z przerywanym obrysem (+ kreska „prognoza →").
@@ -18,7 +19,8 @@
              E = a + b·HDD + c·t; przy 'hdd' aktywne są też selecty
              miasta klimatologii #kz-m02-city i percentyla surowości
              zimy #kz-m02-hdd-p, a linia kontekstu pokazuje
-             diagnostykę dopasowania: a/b/c, R², liczbę miesięcy)
+             diagnostykę dopasowania: a/b/c, R², liczbę miesięcy, oraz
+             parametry modelu miesięcy skrajnych IX/V: E = a + b·T)
      • CWU — #kz-m02-method-cwu (state.cwuBasis: 'intensity' =
              trend(GJ/m³) × trend(m³), 'gj' = trend wprost na GJ)
    ========================================================= */
@@ -95,9 +97,22 @@ window.KZ = window.KZ || {};
   function signatureInfo(b) {
     if (P.state.m02Method !== 'hdd' || !b) return '';
     const fit = P.fitSignature(b);
-    if (!fit) return ' · sygnatura HDD: za mało danych (prognoza CO trendem)';
+    if (!fit) return ' · sygnatura HDD: za mało danych (prognoza CO trendem)' + shoulderInfo(b);
     const c = fit.c !== 0 ? `, c=${P.fmt.pl1(fit.c)} GJ/sezon` : '';
-    return ` · sygnatura HDD: a=${P.fmt.pl1(fit.a)} GJ, b=${P.fmt.pl3(fit.b)} GJ/°D${c}, R²=${P.fmt.pl2(fit.r2)}, ${fit.n} mies./${fit.nSeasons} sez.`;
+    return ` · sygnatura HDD: a=${P.fmt.pl1(fit.a)} GJ, b=${P.fmt.pl3(fit.b)} GJ/°D${c}, R²=${P.fmt.pl2(fit.r2)}, ${fit.n} mies./${fit.nSeasons} sez.` +
+      shoulderInfo(b);
+  }
+
+  // Model miesięcy skrajnych (IX/V): E = a + b·T albo — przy krótkiej historii — średnia lat.
+  function shoulderInfo(b) {
+    const parts = [[9, 'IX'], [5, 'V']].map(([m, lbl]) => {
+      const f = P.fitShoulder(b, m);
+      if (!f) return null;
+      return f.a != null
+        ? `${lbl}: a=${P.fmt.pl1(f.a)} GJ, b=${P.fmt.pl1(f.b)} GJ/°C, ${f.n} lat`
+        : `${lbl}: średnia ${f.nMean} lat`;
+    }).filter(Boolean);
+    return parts.length ? ' · ' + parts.join(' · ') : '';
   }
 
   function drawBars(months, series, metric) {

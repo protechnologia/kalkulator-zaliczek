@@ -12,9 +12,12 @@
      5. ścieżka end-to-end: rekordy + temperatury → fitSignature →
         P.forecastGJ (jawna temperatura ma pierwszeństwo, lato → trend),
      6. P.tempForecast — temperatura zakładana przez sygnaturę (odwrócenie
-        HDD; maj–wrz i metoda 'trend' → null),
+        HDD; VI–VIII i metoda 'trend' → null),
      7. jednostka łączna (P.MERGED) — suma budynków w M04: getArea, monthCell
-        (fakt i prognoza), simulate (kwoty ustalone + dobór zerujący saldo).
+        (fakt i prognoza), simulate (kwoty ustalone + dobór zerujący saldo),
+     8. miesiące skrajne IX/V — model E = a + b·T: fit, jawna i typowa
+        temperatura (bez percentyla), dolna granica, fallback na średnią,
+        metoda 'trend', klimatologia shoulderTemp, ścieżka do monthCell.
 
    Wynik: PASS/FAIL per test; exit code ≠ 0 przy jakiejkolwiek porażce.
    ========================================================= */
@@ -139,7 +142,7 @@ P.state.m02HddP = 50;
 const tfeb50 = P.tempForecast(2026, 2);
 P.state.m02HddP = 80;
 check('temp: P80 chłodniej niż P50', tfeb50 != null && tfeb < tfeb50, `P80=${tfeb}, P50=${tfeb50}`);
-// maj–wrz: poza klimatologią → null (fallback trendem nie zakłada temperatury)
+// VI–VIII: fallback trendem nie zakłada temperatury → null (IX/V — zob. sekcja 8)
 check('temp: lipiec → null (poza sezonem)', P.tempForecast(2026, 7) === null);
 
 // przełączenie na 'trend' → sygnatura nieaktywna
@@ -201,6 +204,86 @@ check('merged: stawka implikowana = kwota / Σdriver (1,333 zł/m²)',
 check('merged: dobór zeruje saldo (overshoot ≈ 0)', near(simM.overshoot, 0, 1e-6), `o=${simM.overshoot}`);
 check('merged: jest dobrany ogon', simM.firstComputed === 1 && simM.flatRates.length > 0,
       `first=${simM.firstComputed}`);
+
+// ---------- 8. Miesiące skrajne IX/V — model temperaturowy E = a + b·T ----------
+// Budynek syntetyczny z wrześniami o DOKŁADNIE liniowej zależności E = 1000 − 50·T:
+//   2020: 16 °C → 200, 2021: 14 → 300, 2022: 18 → 100, 2023: 15 → 250,
+//   2024: 17 → 150, 2025: 13 → 350   (minimum historii = 100; średnia 5 ost. lat = 230)
+P.state.m02Method = 'hdd';
+P.state.m02HddP = 80;
+const SEP_T = { 2020: 16, 2021: 14, 2022: 18, 2023: 15, 2024: 17, 2025: 13 };
+Object.entries(SEP_T).forEach(([y, T]) => {
+  P.temps[P.ymKey(+y, 9)] = T;
+  P.records.push({ id: `SH|CO|${y}|9`, building: 'SH', medium: 'CO', year: +y, month: 9, gj: 1000 - 50 * T, qty: 0 });
+});
+const fsh = P.fitShoulder('SH', 9);
+check('IX/V: fit a = 1000, b = −50, n = 6', !!fsh && near(fsh.a, 1000, 1e-6) && near(fsh.b, -50, 1e-6) && fsh.n === 6,
+      fsh && `a=${fsh.a}, b=${fsh.b}, n=${fsh.n}`);
+check('IX/V: minimum historii 100, średnia 5 lat 230', !!fsh && fsh.floor === 100 && near(fsh.mean, 230, 1e-9),
+      fsh && `floor=${fsh.floor}, mean=${fsh.mean}`);
+check('IX/V: fitShoulder poza IX/V → null', P.fitShoulder('SH', 10) === null && P.fitShoulder('SH', 7) === null);
+
+// jawna temperatura: IX 2026 = 16,5 °C → 1000 − 825 = 175
+P.temps[P.ymKey(2026, 9)] = 16.5;
+const fsep26 = P.forecastGJ('SH', 'CO', 9, 2026);
+check('IX/V: jawna temp. 16,5 °C → 175 GJ', !!fsep26 && near(fsep26.value, 175, 1e-6) && fsep26.method.includes('model temp'),
+      fsep26 && `v=${fsep26.value}, ${fsep26.method}`);
+
+// bez wpisu → typowa temperatura z klimatologii, NIEZALEŻNIE od percentyla zimy
+const typSep = city && city.shoulderTemp ? city.shoulderTemp[9] : null;
+const fsep27 = P.forecastGJ('SH', 'CO', 9, 2027);
+check('IX/V: bez wpisu → typowa temp. (1000 − 50·shoulderTemp[9])',
+      typSep != null && !!fsep27 && near(fsep27.value, 1000 - 50 * typSep, 1e-6), fsep27 && `v=${fsep27.value}, T=${typSep}`);
+P.state.m02HddP = 50;
+const fsep27p50 = P.forecastGJ('SH', 'CO', 9, 2027);
+P.state.m02HddP = 90;
+const fsep27p90 = P.forecastGJ('SH', 'CO', 9, 2027);
+P.state.m02HddP = 80;
+check('IX/V: percentyl zimy nie zmienia IX (bez sumowania zapasów)',
+      !!fsep27p50 && !!fsep27p90 && near(fsep27p50.value, fsep27.value, 1e-9) && near(fsep27p90.value, fsep27.value, 1e-9));
+
+// dolna granica: bardzo ciepły wrzesień (25 °C → prosta daje −250) → minimum historii 100
+P.temps[P.ymKey(2028, 9)] = 25;
+const fsep28 = P.forecastGJ('SH', 'CO', 9, 2028);
+check('IX/V: dolna granica = minimum historii (100 GJ)', !!fsep28 && fsep28.value === 100, fsep28 && `v=${fsep28.value}`);
+
+// krótka historia (3 lata < 4) → średnia z ostatnich lat, nie trend
+[[2023, 400], [2024, 200], [2025, 300]].forEach(([y, gj]) =>
+  P.records.push({ id: `SH2|CO|${y}|9`, building: 'SH2', medium: 'CO', year: y, month: 9, gj, qty: 0 }));
+const fsh2 = P.forecastGJ('SH2', 'CO', 9, 2027);
+check('IX/V: < 4 lat → średnia (300 GJ)', !!fsh2 && near(fsh2.value, 300, 1e-9) && fsh2.method.includes('średnia'),
+      fsh2 && `v=${fsh2.value}, ${fsh2.method}`);
+
+// budynek bez próbek IX → null (wołający i tak nie ma z czego prognozować)
+check('IX/V: brak próbek IX → null', P.forecastGJ('TEST', 'CO', 9, 2026) === null);
+
+// zima bez zmian: styczeń TEST nadal z sygnatury (151,75 GJ)
+const fjan2 = P.forecastGJ('TEST', 'CO', 1, 2026);
+check('IX/V: zima bez zmian (styczeń = 151,75 GJ, sygnatura)',
+      !!fjan2 && near(fjan2.value, 151.75, 0.05) && fjan2.method.includes('sygnatura'), fjan2 && `v=${fjan2.value}`);
+
+// prognoza temperatury dla IX = typowa z klimatologii; lipiec nadal null
+check('IX/V: tempForecast(IX) = shoulderTemp[9]', typSep != null && P.tempForecast(2027, 9) === typSep, `t=${P.tempForecast(2027, 9)}`);
+
+// ścieżka do kosztu: monthCell IX 2027 = prognoza × cena (carry-forward 100 zł/GJ z sekcji 7)
+const csep = P.monthCell('SH', 'CO', 2027, 9);
+check('IX/V: monthCell — prognoza i koszt = GJ × cena',
+      csep.status === 'forecast' && near(csep.gj, fsep27.value, 1e-9) && near(csep.cost, fsep27.value * 100, 1e-6),
+      `status=${csep.status}, gj=${csep.gj}, cost=${csep.cost}`);
+
+// metoda 'trend' → wrzesień po staremu (trend per miesiąc), tempForecast null
+P.state.m02Method = 'trend';
+const fsepTr = P.forecastGJ('SH', 'CO', 9, 2027);
+check('IX/V: metoda trend → trend per miesiąc', !!fsepTr && !fsepTr.method.includes('model temp'), fsepTr && fsepTr.method);
+check('IX/V: metoda trend → tempForecast(IX) null', P.tempForecast(2027, 9) === null);
+P.state.m02Method = 'hdd';
+
+// klimatologia: typowe temperatury IX/V obecne i wiarygodne
+if (city) {
+  const st = city.shoulderTemp || {}, sy = city.shoulderYears || {};
+  check('klimat: shoulderTemp IX 12–19 °C, V 11–18 °C', st[9] > 12 && st[9] < 19 && st[5] > 11 && st[5] < 18, JSON.stringify(st));
+  check('klimat: shoulderYears ≥ 10 lat', sy[9] >= 10 && sy[5] >= 10, JSON.stringify(sy));
+}
 
 // ---------- wynik ----------
 console.log(failed ? `\n${failed} TEST(ÓW) NIE PRZESZŁO` : '\nWSZYSTKIE TESTY PRZESZŁY');

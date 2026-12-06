@@ -53,7 +53,8 @@ import/
   import-*.json                dane produkcyjne 12 grup węzłów (EA1…EA4, 2020/2021-2026) do wczytania
   taryfa.js                    ceny ciepła z taryfy na miesiące bez raportu (wspólne dla wszystkich grup)
 tests/
-  hdd-selftest.js              samotest silnika sygnatury HDD (node tests/hdd-selftest.js)
+  hdd-selftest.js              samotest silnika sygnatury HDD i modelu IX/V (node tests/hdd-selftest.js)
+  backtest-co.js               backtest prognozy CO na plikach importu (node tests/backtest-co.js)
 tools/
   hdd-climate.js               generator js/kz.climate.js z archiwum Open-Meteo (Node, deweloperski)
 vendor/
@@ -150,15 +151,22 @@ liczy się z tego samego miesiąca kalendarzowego w poprzednich latach:
   (jeśli wpisana — scenariusz „wiem lepiej") albo z wbudowanej klimatologii
   miasta: rok typowy × trend klimatu × wybrany **percentyl surowości zimy**
   (P50–P90, domyślnie P80 — zaliczki z marginesem na zimę chłodniejszą niż
-  zwykle; nadwyżka wraca przy rozliczeniu). Poza sezonem grzewczym (maj–wrz)
-  i przy braku danych metoda cicho spada na trend per miesiąc — sygnatura
-  obejmuje więc tylko paź–kwi, ale **prognoza i zaliczki obejmują cały rok**:
-  majowe dogrzewanie czy letnie straty na instalacji (w danych realnie
-  1–30 GJ) liczą się trendem z analogicznych miesięcy i normalnie wchodzą
-  do kosztów oraz doboru stawek. Założenie pogodowe widać wprost na wykresie:
-  metryka „Temperatura zewn." pokazuje w prognozowanym „ogonie" temperatury
-  wynikające z klimatologii i percentyla (tylko paź–kwi; maj–wrz zostaje
-  puste, bo trend per miesiąc nie zakłada żadnej temperatury).
+  zwykle; nadwyżka wraca przy rozliczeniu). Sygnatura obejmuje tylko paź–kwi,
+  ale **prognoza i zaliczki obejmują cały rok**:
+  - **wrzesień i maj** (rozruch i wygaszanie ogrzewania — zużycie potrafi
+    sięgać kilku tysięcy GJ w skali spółdzielni i wyraźnie zależy od pogody)
+    mają własny prosty model per budynek: `E = a + b·T_śr` (im cieplej, tym
+    mniej). Temperatura prognozy: wpisana albo **typowa** dla miasta — bez
+    percentyla, bo zapas na chłodny rok jest już w zimie. Przy krótkiej
+    historii (< 4 lat z temperaturą) — średnia z ostatnich 5 lat;
+  - **czerwiec–sierpień** (śladowe straty na instalacji) i przypadki bez
+    danych — cichy fallback na trend per miesiąc.
+
+  Wszystko to normalnie wchodzi do kosztów oraz doboru stawek. Założenie
+  pogodowe widać wprost na wykresie: metryka „Temperatura zewn." pokazuje
+  w prognozowanym „ogonie" temperatury z klimatologii i percentyla (paź–kwi)
+  oraz typowe dla IX/V; VI–VIII zostaje puste, bo trend nie zakłada żadnej
+  temperatury. Trafność modelu na historii sprawdza `node tests/backtest-co.js`.
 
 ### CWU (`state.cwuBasis`)
 

@@ -8,6 +8,7 @@
    HDD_m = max(0, tBase − T_śr_mies) × liczba_dni. Używane wyłącznie do
    PROGNOZY przyszłych miesięcy (rok typowy + trend klimatu + percentyl);
    HDD historii liczy się z temperatur użytkownika (P.temps).
+   shoulderTemp: typowa temperatura maja i września (model miesięcy skrajnych).
    ========================================================= */
 window.KZ = window.KZ || {};
 (function(P) {
@@ -25,6 +26,10 @@ window.KZ = window.KZ || {};
       seasonSums: [2792.6, 1763.9, 2258.7, 2217.3, 2621.8, 2548.7, 2416.5, 2578.8, 1882.9, 2015.8, 2036.3, 2443.1, 2125.7, 1968.5, 1836, 2324.4, 2202.3, 2052.2, 1766.2, 2025.3, 2275.2],
       meanSeasonSum: 2197.7,
       trendPerSeason: -19.2,             // [HDD/sezon] — korekta klimatyczna
+      // typowa średnia temperatura [°C] miesięcy skrajnych (5=maj, 9=wrzesień) —
+      // model temperaturowy E = a + b·T w kz.estimate.js; liczba lat w shoulderYears
+      shoulderTemp: { 5: 14.3, 9: 15.5 },
+      shoulderYears: { 5: 20, 9: 20 },
     },
   };
 

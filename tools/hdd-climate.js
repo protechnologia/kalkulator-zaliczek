@@ -43,11 +43,17 @@ const T_BASE = 15;                 // baza HDD [°C] — jak w aplikacji
 const FIRST_SEASON = 2005;         // pierwszy sezon: 2005/06 (≥20 sezonów historii)
 
 // Sezon grzewczy paź–kwi. Ta lista ogranicza TYLKO zakres modelu HDD —
-// zużycie CO poza nią (maj–wrz: dogrzewanie, straty, cyrkulacja) nadal jest
-// prognozowane trendem per miesiąc i wchodzi do kosztów oraz zaliczek (M04).
+// zużycie CO poza nią nadal jest prognozowane (IX/V modelem temperaturowym,
+// VI–VIII trendem per miesiąc) i wchodzi do kosztów oraz zaliczek (M04).
 // Zmiana zakresu wymaga równoczesnej zmiany seasonOf() w js/kz.estimate.js,
 // przegenerowania js/kz.climate.js i poprawki asercji „7 miesięcy" w samoteście.
 const HEATING_MONTHS = [10, 11, 12, 1, 2, 3, 4];
+
+// Miesiące skrajne (wrzesień — rozruch ogrzewania, maj — wygaszanie): w aplikacji
+// mają własny model temperaturowy E = a + b·T (zob. SHOULDER_MONTHS w kz.estimate.js),
+// który do prognozy potrzebuje TYPOWEJ średniej temperatury miesiąca → shoulderTemp.
+// Bez percentyla: zapas P80 żyje tylko w sumie sezonowej zimy.
+const SHOULDER_MONTHS = [5, 9];
 
 const CITIES = [
   { id: 'opole', name: 'Opole', lat: 50.675, lon: 17.931 },
@@ -151,6 +157,16 @@ function buildClimate(city, means, lastSeason) {
   sums.forEach((v, i) => { sxx += (i - mi) ** 2; sxy += (i - mi) * (v - mean); });
   const trend = sxy / sxx;
 
+  // typowa temperatura miesięcy skrajnych: średnia ze wszystkich kompletnych
+  // wystąpień miesiąca w pobranym zakresie (IX i V leżą między sezonami)
+  const shoulderTemp = {}, shoulderYears = {};
+  for (const m of SHOULDER_MONTHS) {
+    const vals = Object.keys(means).filter(ym => +ym.slice(5, 7) === m).map(ym => means[ym]);
+    if (vals.length < 10) throw new Error(`${city.name}: za mało lat dla miesiąca ${m} (${vals.length})`);
+    shoulderTemp[m] = round1(vals.reduce((q, v) => q + v, 0) / vals.length);
+    shoulderYears[m] = vals.length;
+  }
+
   return {
     name: city.name, lat: city.lat, lon: city.lon,
     tBase: T_BASE,
@@ -160,6 +176,8 @@ function buildClimate(city, means, lastSeason) {
     seasonSums: sums,
     meanSeasonSum: round1(mean),
     trendPerSeason: round1(trend),
+    shoulderTemp,
+    shoulderYears,
   };
 }
 
@@ -169,6 +187,8 @@ function emitFile(climates) {
   const body = Object.entries(climates).map(([id, c]) => {
     const mh = HEATING_MONTHS.slice().sort((a, b) => a - b)
       .map(m => `${m}: ${c.monthlyHDD[m]}`).join(', ');
+    const st = SHOULDER_MONTHS.map(m => `${m}: ${c.shoulderTemp[m]}`).join(', ');
+    const sy = SHOULDER_MONTHS.map(m => `${m}: ${c.shoulderYears[m]}`).join(', ');
     return `    ${id}: {
       name: '${c.name}', lat: ${c.lat}, lon: ${c.lon},
       tBase: ${c.tBase},
@@ -180,6 +200,10 @@ function emitFile(climates) {
       seasonSums: [${c.seasonSums.join(', ')}],
       meanSeasonSum: ${c.meanSeasonSum},
       trendPerSeason: ${c.trendPerSeason},             // [HDD/sezon] — korekta klimatyczna
+      // typowa średnia temperatura [°C] miesięcy skrajnych (5=maj, 9=wrzesień) —
+      // model temperaturowy E = a + b·T w kz.estimate.js; liczba lat w shoulderYears
+      shoulderTemp: { ${st} },
+      shoulderYears: { ${sy} },
     },`;
   }).join('\n');
 
@@ -193,6 +217,7 @@ function emitFile(climates) {
    HDD_m = max(0, tBase − T_śr_mies) × liczba_dni. Używane wyłącznie do
    PROGNOZY przyszłych miesięcy (rok typowy + trend klimatu + percentyl);
    HDD historii liczy się z temperatur użytkownika (P.temps).
+   shoulderTemp: typowa temperatura maja i września (model miesięcy skrajnych).
    ========================================================= */
 window.KZ = window.KZ || {};
 (function(P) {
@@ -220,6 +245,7 @@ ${body}
     climates[city.id] = climate;
     console.log(`  sezonów: ${climate.seasonSums.length}, średnia suma: ${climate.meanSeasonSum} HDD, trend: ${climate.trendPerSeason} HDD/sezon`);
     console.log(`  rok typowy: ${HEATING_MONTHS.map(m => `${m}→${climate.monthlyHDD[m]}`).join('  ')}`);
+    console.log(`  typowa temp. miesięcy skrajnych: ${SHOULDER_MONTHS.map(m => `${m}→${climate.shoulderTemp[m]} °C (${climate.shoulderYears[m]} lat)`).join('  ')}`);
   }
 
   const out = path.join(__dirname, '..', 'js', 'kz.climate.js');

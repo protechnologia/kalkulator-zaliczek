@@ -16,9 +16,10 @@
    c = trend roczny [GJ/sezon], t = numer sezonu grzewczego). Jedna
    wspólna regresja OLS na wszystkich miesiącach grzewczych historii;
    HDD przyszłości z klimatologii miasta (P.CLIMATE, kz.climate.js)
-   z korektą trendu klimatu i percentylem surowości zimy. Przy braku
-   warunków (mało danych, miesiąc poza sezonem, brak temperatur)
-   metoda spada na trend per miesiąc.
+   z korektą trendu klimatu i percentylem surowości zimy. Wrzesień i maj
+   (miesiące skrajne) mają w tym trybie własny model E = a + b·T
+   (zob. SHOULDER_MONTHS). Przy braku warunków (mało danych, VI–VIII,
+   brak temperatur) metoda spada na trend per miesiąc.
 
    Zaliczki (Moduł 03) wpisuje się RĘCZNIE jako stawki jednostkowe:
      CO  → zł/m² (mnożone przez powierzchnię budynku)
@@ -79,11 +80,11 @@ window.KZ = window.KZ || {};
   // Sezon grzewczy = paź–kwi, identyfikowany rokiem października
   // (styczeń 2024 → sezon 2023). Maj–wrzesień → null (poza sezonem).
   // Null NIE wyklucza miesiąca z prognozy ani zaliczek: zużycie CO poza
-  // sezonem (dogrzewanie w maju/wrześniu, letnie straty i cyrkulacja —
-  // w danych realnie 1–30 GJ) prognozuje fallback trendem per miesiąc,
-  // a jego koszt normalnie wchodzi do simulate() i doboru stawek (M04).
-  // Z UCZENIA sygnatury te miesiące są wykluczone celowo: ich zużycie nie
-  // zależy od pogody (HDD≈0), więc psułoby regresję E = a + b·HDD.
+  // sezonem prognozuje osobny model miesięcy skrajnych (IX/V, zob. niżej
+  // SHOULDER_MONTHS) albo — VI–VIII, śladowe straty i cyrkulacja — fallback
+  // trendem per miesiąc; koszt normalnie wchodzi do simulate() i doboru
+  // stawek (M04). Z UCZENIA sygnatury te miesiące są wykluczone celowo:
+  // średnia miesiąca zwykle > tBase, więc HDD≈0 i psułyby regresję E = a + b·HDD.
   // Ten sam zakres paź–kwi: HEATING_MONTHS w tools/hdd-climate.js.
   function seasonOf(y, m) {
     if (m >= 10) return y;
@@ -226,30 +227,98 @@ window.KZ = window.KZ || {};
     return { value, method: `sygnatura HDD (${fit.n} mies.)`, n: fit.n };
   }
 
+  // ===== MIESIĄCE SKRAJNE CO: WRZESIEŃ I MAJ (część sposobu 'hdd') =====
+  //
+  // Wrzesień (rozruch ogrzewania) i maj (wygaszanie) leżą poza sezonem
+  // sygnatury: średnia miesiąca zwykle > tBase, więc HDD ≈ 0 i E = a + b·HDD
+  // nie widzi, że w chłodne dni się grzeje (IX 2026: 16,1 °C, a ~2 000 GJ).
+  // Zużycie tych miesięcy mimo to wyraźnie zależy od temperatury, więc mają
+  // WŁASNY prosty model — per budynek i osobno dla IX i V:
+  //     E = a + b·T_śr_mies          (b < 0: im cieplej, tym mniej)
+  // Bez trendu międzysezonowego: ~7 punktów na budynek, trzeci parametr
+  // byłby przetrenowaniem. Temperatura prognozy: jawna (P.temps) albo typowa
+  // z klimatologii (city.shoulderTemp) — BEZ percentyla: zapas P80 żyje
+  // w sumie sezonowej zimy, osobny zapas dla IX/V sumowałby się z nim.
+  // Prognoza nie schodzi poniżej minimum historii miesiąca (prosta
+  // ekstrapolowana na bardzo ciepły miesiąc dałaby 0). Przy < 4 punktach
+  // z temperaturą → średnia z ostatnich 5 lat, NIE trend (trend brał dwa
+  // ciepłe wrześnie z rzędu za trwały spadek). VI–VIII bez zmian (trend).
+  // Porównanie z dawnym trendem na historii: tests/backtest-co.js.
+  const SHOULDER_MONTHS = [5, 9];
+  const SHOULDER_MIN_PTS = 4;          // minimum punktów (rok z rekordem i temperaturą) do modelu
+  const SHOULDER_MEAN_YEARS = 5;       // fallback: średnia z tylu ostatnich lat
+
+  // Dopasowanie modelu miesiąca skrajnego budynku. Zwraca
+  // { a, b, r2, n, floor, mean, nMean } (a/b/r2 = null, gdy za mało punktów)
+  // albo null, gdy miesiąc nie jest skrajny lub budynek nie ma jego próbek.
+  P.fitShoulder = function(building, monthId) {
+    if (!SHOULDER_MONTHS.includes(monthId)) return null;
+    const samples = P.monthSamples(building, 'CO', monthId);   // rosnąco po roku
+    if (!samples.length) return null;
+    const pts = samples
+      .map(s => ({ x: P.getTemp(s.year, monthId), e: s.gj }))
+      .filter(p => p.x != null);
+    const recent = samples.slice(-SHOULDER_MEAN_YEARS);
+    const out = {
+      a: null, b: null, r2: null, n: pts.length,
+      floor: Math.min.apply(null, samples.map(s => s.gj)),
+      mean: recent.reduce((q, s) => q + s.gj, 0) / recent.length, nMean: recent.length,
+    };
+    if (pts.length >= SHOULDER_MIN_PTS) {
+      // ta sama OLS co sygnatura (E = a + b·x), z temperaturą w roli x
+      const fit = P._signatureFit(pts.map(p => ({ hdd: p.x, t: 0, e: p.e })), false);
+      if (fit) { out.a = fit.a; out.b = fit.b; out.r2 = fit.r2; }
+    }
+    return out;
+  };
+
+  // Prognoza CO miesiąca skrajnego; null → wołający spada na trend
+  // (miesiąc nie jest skrajny albo budynek nie ma żadnej jego próbki).
+  function forecastShoulder(b, monthId, year) {
+    const f = P.fitShoulder(b, monthId);
+    if (!f) return null;
+    if (f.a != null) {
+      const explicit = P.getTemp(year, monthId);
+      const city = activeCity();
+      const typ = city && city.shoulderTemp ? city.shoulderTemp[monthId] : null;
+      const T = explicit != null ? explicit : typ;
+      if (T != null) {
+        return { value: Math.max(f.floor, f.a + f.b * T), method: `model temp. (${f.n} lat)`, n: f.n };
+      }
+    }
+    return { value: f.mean, method: `średnia (${f.nMean} lat)`, n: f.nMean };
+  }
+
   // Temperatura zakładana przez prognozę HDD [°C] — odwrócenie tej samej
   // aproksymacji miesięcznej: T = tBase − HDD/liczba_dni. Pokazuje na wykresie
   // M02 (metryka 'temp') założenie pogodowe stojące za sygnaturą (klimatologia
-  // × trend klimatu × percentyl surowości zimy). Null gdy metoda CO ≠ 'hdd',
-  // bez klimatologii albo poza sezonem grzewczym (maj–wrz zostaje puste
-  // CELOWO: fallback trendem per miesiąc nie zakłada żadnej temperatury,
-  // więc słupek sugerowałby zależność, której nie ma).
+  // × trend klimatu × percentyl surowości zimy). Dla IX/V — typowa temperatura
+  // z klimatologii (model miesięcy skrajnych, bez percentyla). Null gdy metoda
+  // CO ≠ 'hdd', bez klimatologii albo w VI–VIII (zostaje puste CELOWO: fallback
+  // trendem nie zakłada żadnej temperatury, słupek sugerowałby zależność,
+  // której nie ma).
   P.tempForecast = function(y, m) {
     if (P.state.m02Method !== 'hdd') return null;
     const city = activeCity();
     if (!city) return null;
+    if (SHOULDER_MONTHS.includes(m)) {
+      return city.shoulderTemp && city.shoulderTemp[m] != null ? city.shoulderTemp[m] : null;
+    }
     const hdd = hddForecast(y, m, city);
     if (hdd == null) return null;
     return city.tBase - hdd / daysInMonth(y, m);
   };
 
   // Prognoza GJ. Dla CO — trend wprost na GJ albo sygnatura energetyczna
-  // (state.m02Method === 'hdd'; miesiące letnie i przypadki bez danych
-  // spadają na trend). Dla CWU przy bazie 'gj' — trend wprost na GJ;
+  // (state.m02Method === 'hdd': paź–kwi sygnatura HDD, IX/V model miesięcy
+  // skrajnych, VI–VIII i przypadki bez danych spadają na trend). Dla CWU przy bazie 'gj' — trend wprost na GJ;
   // przy bazie 'intensity' — GJ = prognoza(GJ/m³) × prognoza(m³): rozdziela
   // część fizyczną (wskaźnik) od zachowania (zużycie wody), co stabilizuje ekstrapolację.
   P.forecastGJ = function(b, med, monthId, year) {
     if (med === 'CO' && P.state.m02Method === 'hdd') {
-      const fs = forecastSignature(b, monthId, year);
+      const fs = SHOULDER_MONTHS.includes(monthId)
+        ? forecastShoulder(b, monthId, year)
+        : forecastSignature(b, monthId, year);
       if (fs) return fs;                       // brak warunków → fallback na trend
     }
     if (med === 'CWU' && P.state.cwuBasis === 'intensity') {
@@ -481,7 +550,7 @@ window.KZ = window.KZ || {};
   //   'cost'      → koszt [zł] = GJ × cena ciepła
   //   'price'     → cena ciepła [zł/GJ] — globalna z P.prices, niezależna od budynku
   //   'temp'      → temperatura zewn. [°C] — globalna z P.temps; może być ≤ 0; prognoza
-  //                 „ogona" tylko przy metodzie 'hdd' (paź–kwi, zob. P.tempForecast)
+  //                 „ogona" tylko przy metodzie 'hdd' (wrz–maj, zob. P.tempForecast)
   // Dla każdej komórki: 'actual' (jest rekord), 'forecast' (pusty „ogon" po ostatnim
   // miesiącu z danymi, o ile da się policzyć trend) albo 'none' (brak / luka w środku).
   // Zwraca { months, buildings, series:[{ building, color, cells:[{year,month,status,value,gj,qty}] }], peak }.
@@ -514,7 +583,8 @@ window.KZ = window.KZ || {};
         // Temperatura zewnętrzna też jest globalna; w odróżnieniu od ceny
         // 0 i wartości ujemne są poprawnymi pomiarami (brak wpisu = null).
         // W „ogonie" przy metodzie 'hdd' pokazujemy temperaturę zakładaną
-        // przez sygnaturę (paź–kwi; maj–wrz i luki w historii zostają puste).
+        // przez prognozę (paź–kwi z sygnatury, IX/V typowa z klimatologii;
+        // VI–VIII i luki w historii zostają puste).
         if (field === 'temp') {
           const t = P.getTemp(w.year, w.month);
           if (t != null) { if (t > peak) peak = t; return { year: w.year, month: w.month, status: 'actual', value: t, gj: 0, qty: 0 }; }
