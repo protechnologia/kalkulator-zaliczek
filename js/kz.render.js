@@ -46,6 +46,16 @@ window.KZ = window.KZ || {};
     return mNice * base;
   };
 
+  // Co który miesiąc podpisać na osi X, żeby etykiety (1–12, font 8) nie zlewały się
+  // przy długim zakresie: najmniejszy krok z [1, 2, 3, 6, 12], przy którym odstęp
+  // między etykietami ≥ 12 jedn. viewBoxu. Dzielniki 12 → podpisy wypadają w tych
+  // samych miesiącach każdego roku (krok 2: 1,3,5…; krok 3: 1,4,7,10).
+  // Użycie: const step = P._monthLabelStep(slot); if ((w.month - 1) % step === 0) …
+  P._monthLabelStep = function(slot) {
+    for (const s of [1, 2, 3, 6, 12]) if (slot * s >= 12) return s;
+    return 12;
+  };
+
   // Szkielet wykresu: zwraca {W,H,padL..,cw,ch,x,y,gridY,axes} dla osi
   // kategorialnej X (słupki/linie wg etykiet) i liniowej Y [yMin..yMax]
   // (opts.yMin, domyślnie 0 — ujemny zakres potrzebuje np. temperatura).

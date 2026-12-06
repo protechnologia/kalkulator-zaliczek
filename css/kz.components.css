@@ -416,7 +416,13 @@
   text-transform: uppercase;
   color: var(--kz-text-2);
   white-space: nowrap;
+  vertical-align: bottom;   /* etykiety kolumn na dole, w linii z CO/CWU/woda budynków */
 }
+/* etykiety nad polami pierwszej kolumny — szerokości = szerokości pól w wierszach (.mlabel) */
+.kz-matrix .ml-head { gap: 0 8px; }
+.kz-matrix .ml-head .h-month { width: 60px; text-align: left; }
+.kz-matrix .ml-head .h-price { width: 72px; }
+.kz-matrix .ml-head .h-temp  { width: 56px; }
 .kz-matrix tbody .mlabel {
   position: sticky;
   left: 0;
@@ -427,7 +433,7 @@
   white-space: nowrap;
 }
 .kz-matrix .mlabel { display: flex; align-items: center; gap: 8px; }
-.kz-matrix .mlabel .ml-month { font-weight: 600; }
+.kz-matrix .mlabel .ml-month { font-weight: 600; width: 60px; flex: none; }
 .kz-matrix .mlabel > .rm {
   appearance: none;
   background: none;
@@ -441,10 +447,10 @@
 }
 .kz-matrix .mlabel > .rm:hover { color: var(--kz-rose); }
 .kz-matrix .mlabel .ml-price { display: flex; align-items: center; gap: 4px; }
-.kz-matrix .mlabel .ml-price input { width: 60px; background: var(--kz-bg-0); }
+.kz-matrix .mlabel .ml-price input { width: 72px; flex: none; box-sizing: border-box; background: var(--kz-bg-0); }
 .kz-matrix .mlabel .ml-price .u { font-size: 8px; letter-spacing: 0; color: var(--kz-text-3); }
 .kz-matrix .mlabel .ml-temp { display: flex; align-items: center; gap: 4px; }
-.kz-matrix .mlabel .ml-temp input { width: 44px; background: var(--kz-bg-0); }
+.kz-matrix .mlabel .ml-temp input { width: 56px; flex: none; box-sizing: border-box; background: var(--kz-bg-0); }
 .kz-matrix .bld-name {
   display: flex;
   align-items: center;

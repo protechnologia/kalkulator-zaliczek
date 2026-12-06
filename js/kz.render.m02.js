@@ -145,11 +145,14 @@ window.KZ = window.KZ || {};
 
     let bars = '', mLabels = '', yLabels2 = '';
 
-    // słupki + etykieta miesiąca pod KAŻDĄ kolumną; wartość nad słupkiem na hover
+    // słupki + etykieta miesiąca pod kolumną (przy długim zakresie co 2./3./… miesiąc,
+    // zob. P._monthLabelStep); wartość nad słupkiem na hover
+    const lstep = P._monthLabelStep(slot);
     months.forEach((w, i) => {
       const gx = fr.padL + i * slot;
       const cx = gx + slot / 2;
-      mLabels += `<text x="${cx.toFixed(2)}" y="${(axisY + 12).toFixed(2)}" text-anchor="middle" font-size="8">${w.month}</text>`;
+      if ((w.month - 1) % lstep === 0)
+        mLabels += `<text x="${cx.toFixed(2)}" y="${(axisY + 12).toFixed(2)}" text-anchor="middle" font-size="8">${w.month}</text>`;
 
       const c = series.cells[i];
       if (c.status === 'none' || (!isTemp && c.value <= 0)) return;

@@ -49,7 +49,7 @@ serwera i bez frameworka**, uruchamiany bezpośrednio z `file://`.
 | [js/kz.persist.js](js/kz.persist.js) | Eksport/import JSON + best-effort autosave w `localStorage` |
 | [js/kz.xlsx.js](js/kz.xlsx.js) | Raport XLSX (`P.exportXLSX`/`P.buildXLSX`): 2 arkusze „Zaliczki CO/CWU", wiersze = budynki, kolumny = miesiące (od początku trwającego okresu rozliczeniowego) ze **stawkami** zaliczek (CO [zł/m²], CWU [zł/m³]). Jedyny konsument `window.ExcelJS` |
 | `vendor/exceljs.min.js` | Zvendorowana lokalnie kopia ExcelJS 4.4.0 (Apache-2.0, bundle UMD → global `window.ExcelJS`). Jedyna biblioteka JS w projekcie; ładowana przed `kz.xlsx.js` |
-| [js/kz.render.js](js/kz.render.js) | Wspólne helpery: formatery `P.fmt`, szkielet wykresów SVG (`_frame` przyjmuje `opts.fmtY` i `opts.yMin` — oś z wartościami ujemnymi, np. temperatura) |
+| [js/kz.render.js](js/kz.render.js) | Wspólne helpery: formatery `P.fmt`, szkielet wykresów SVG (`_frame` przyjmuje `opts.fmtY` i `opts.yMin` — oś z wartościami ujemnymi, np. temperatura), `_monthLabelStep(slot)` — co który miesiąc podpisać na osi X (M02/M04; przy długim zakresie co 2./3./… miesiąc) |
 | [js/kz.render.m01..m04.js](js/) | Render poszczególnych modułów (01 dane, 02 zużycie — 9 wielkości, 03 macierz stawek zaliczek, 04 dobór zaliczek — select widoku: zebrane zaliczki / stawki / koszt vs zaliczki, każdy per medium CO/CWU) |
 | [js/kz.app.js](js/kz.app.js) | Orkiestracja: `P.update()`, `init()`, wszystkie listenery (ładowany OSTATNI) |
 | `css/kz.tokens / kz.layout / kz.components` | Tokeny (zmienne), layout, komponenty (jasny motyw) |

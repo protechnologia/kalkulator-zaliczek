@@ -95,8 +95,14 @@ window.KZ = window.KZ || {};
     const monthAddRow = (dir, title) =>
       `<tr class="addrow"><td colspan="${totalCols}"><button class="addbtn wide" data-add-month="${dir}" title="${title}">+</button></td></tr>`;
 
+    // narożnik: etykiety kolumn pierwszej kolumny (miesiąc, cena, temperatura),
+    // wyrównane do pól wierszy jak CO/CWU/woda w nagłówkach budynków
+    const cornerTh = `<th class="corner"><div class="kz-cell-head ml-head">` +
+      `<span class="h-month">Miesiąc</span><span class="h-price">Cena zł/GJ</span><span class="h-temp">Temp. °C</span>` +
+      `</div></th>`;
+
     el.innerHTML = `<div class="kz-matrix-wrap"><table class="kz-matrix">
-      <thead><tr><th class="corner"></th>${addLeftTh}${head}${addRightTh}</tr></thead>
+      <thead><tr>${cornerTh}${addLeftTh}${head}${addRightTh}</tr></thead>
       <tbody>
         ${monthAddRow('earlier', 'Dodaj miesiąc wcześniej')}
         ${body}

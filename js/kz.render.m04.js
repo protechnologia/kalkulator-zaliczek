@@ -101,11 +101,14 @@ window.KZ = window.KZ || {};
   // ===== WSPÓLNE HELPERY RYSOWANIA =====
   const poly = pts => pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ');
 
-  // Etykiety osi X jak w Module 02: miesiąc pod każdą kolumną + linia/rok pod spodem.
+  // Etykiety osi X jak w Module 02: miesiąc pod kolumną (przy długim zakresie co
+  // 2./3./… miesiąc, zob. P._monthLabelStep) + linia/rok pod spodem.
   function xAxis(fr, months, slot, x) {
     const N = months.length, axisY = fr.padT + fr.ch;
+    const lstep = P._monthLabelStep(slot);
     let out = '';
     months.forEach((w, i) => {
+      if ((w.month - 1) % lstep !== 0) return;
       out += `<text x="${x(i).toFixed(2)}" y="${(axisY + 12).toFixed(2)}" text-anchor="middle" font-size="8">${w.month}</text>`;
     });
     let s = 0;
