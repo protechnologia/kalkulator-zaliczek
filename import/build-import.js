@@ -21,8 +21,64 @@ const fs = require('fs'), zlib = require('zlib'), path = require('path');
 function zipEntries(buf){let p=buf.length-22;while(p>=0&&buf.readUInt32LE(p)!==0x06054b50)p--;if(p<0)throw new Error('brak EOCD');const n=buf.readUInt16LE(p+10);let off=buf.readUInt32LE(p+16);const out={};for(let i=0;i<n;i++){if(buf.readUInt32LE(off)!==0x02014b50)throw new Error('zły wpis CD');const method=buf.readUInt16LE(off+10);const csize=buf.readUInt32LE(off+20);const nameLen=buf.readUInt16LE(off+28);const extraLen=buf.readUInt16LE(off+30);const cmtLen=buf.readUInt16LE(off+32);const lho=buf.readUInt32LE(off+42);const name=buf.toString('utf8',off+46,off+46+nameLen);const lnl=buf.readUInt16LE(lho+26),lel=buf.readUInt16LE(lho+28);const dStart=lho+30+lnl+lel;out[name]={method,raw:buf.slice(dStart,dStart+csize)};off+=46+nameLen+extraLen+cmtLen;}return out;}
 const entryText=e=>(e.method===8?zlib.inflateRawSync(e.raw):e.raw).toString('utf8');
 function parseShared(xml){const out=[];let m;const re=/<si>([\s\S]*?)<\/si>/g;while((m=re.exec(xml))){let t='',tm;const tr=/<t[^>]*>([\s\S]*?)<\/t>/g;while((tm=tr.exec(m[1])))t+=tm[1];out.push(t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'));}return out;}
-function parseCells(xml,shared){const cells={};let m;const re=/<c ([^>]*?)\/>|<c ([^>]*)>([\s\S]*?)<\/c>/g;while((m=re.exec(xml))){if(m[1]!==undefined)continue;const attrs=m[2],inner=m[3];const rm=attrs.match(/r="([A-Z]+\d+)"/);if(!rm)continue;const tm=attrs.match(/t="(\w+)"/);const vm=inner.match(/<v>([\s\S]*?)<\/v>/);if(!vm)continue;let v=vm[1];if(tm&&tm[1]==='s')v=shared[parseInt(v,10)];cells[rm[1]]=v;}return cells;}
+// Komórki arkusza: ref → zapisana wartość (<v>). Dodatkowo NIEWYLICZALNA (for…in jej nie widzi)
+// właściwość `_f`: ref → tekst formuły; formuły współdzielone (t="shared", w komórce tylko si=)
+// rozwijane z formuły głównej z przesunięciem względnych odwołań — potrzebne do przeliczania (recalc).
+function parseCells(xml,shared){
+  const cells={},form={},master={},pend=[];let m;const re=/<c ([^>]*?)\/>|<c ([^>]*)>([\s\S]*?)<\/c>/g;
+  while((m=re.exec(xml))){if(m[1]!==undefined)continue;const attrs=m[2],inner=m[3];const rm=attrs.match(/r="([A-Z]+\d+)"/);if(!rm)continue;const ref=rm[1];
+    const fm=inner.match(/<f([^>]*)>([\s\S]*?)<\/f>|<f([^>]*)\/>/);
+    if(fm){const fa=fm[1]!==undefined?fm[1]:fm[3],ft=fm[2]!==undefined?unxml(fm[2]):'';const si=(fa.match(/si="(\d+)"/)||[])[1];
+      if(ft){form[ref]=ft;if(si!==undefined)master[si]=ref;}else if(si!==undefined)pend.push([ref,si]);}
+    const tm=attrs.match(/t="(\w+)"/);const vm=inner.match(/<v>([\s\S]*?)<\/v>/);if(!vm)continue;let v=vm[1];if(tm&&tm[1]==='s')v=shared[parseInt(v,10)];cells[ref]=v;}
+  for(const [ref,si] of pend){const mr=master[si];if(!mr)continue;const a=mr.match(/^([A-Z]+)(\d+)$/),b=ref.match(/^([A-Z]+)(\d+)$/);form[ref]=shiftRefs(form[mr],colNum(b[1])-colNum(a[1]),+b[2]-+a[2]);}
+  Object.defineProperty(cells,'_f',{value:form});
+  return cells;
+}
 function loadCells(file){const e=zipEntries(fs.readFileSync(file));const shared=parseShared(entryText(e['xl/sharedStrings.xml']));return parseCells(entryText(e['xl/worksheets/sheet1.xml']),shared);}
+
+/* ───────────────────────── przeliczanie formuł ─────────────────────────
+ * Plik xlsx przechowuje obok formuły jej OSTATNI ZAPISANY wynik (<v>). Excel przelicza formuły przy
+ * otwarciu, więc pokazuje dobrze — ale zapisany wynik bywa nieaktualny (plik zapisany bez pełnego
+ * przeliczenia). Przypadek XI 2026, EA3/N02, BZ-1: stan końcowy LC1 wpisany (15420,87), a zapisane
+ * „Różnica" = −15267,24 i CO = −15298,66 (jak przy pustym stanie) → importer dawał 0 zamiast 122,21 GJ.
+ * Dlatego liczby czytamy „jak Excel": formułę przeliczamy rekurencyjnie od wartości wpisanych
+ * (pusta komórka = 0). Obsługiwane: odwołania, liczby, + − * / ^, ( ), porównania, SUM/MAX/MIN/
+ * ABS/ROUND/IF (także na zakresach). Formuła spoza tego zestawu (albo odwołanie do tekstu) →
+ * null → wołający bierze zapisany wynik (jak dawniej). Audyt raportów 2020-01…2026-11: wszystkie
+ * formuły „Różnica" (R-R, MAX(0,R-R), MAX(0,R-R-R), szacunki typu 116.43*0.83) są przeliczalne. */
+const unxml=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+const colNum=c=>c.split('').reduce((s,ch)=>s*26+ch.charCodeAt(0)-64,0);
+const colLet=n=>{let s='';while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26);}return s;};
+const REF_RE=/(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\d(])/g;
+const shiftRefs=(f,dc,dr)=>f.replace(REF_RE,(m,ac,c,ar,r)=>(ac?ac+c:colLet(colNum(c)+dc))+(ar?ar+r:String(+r+dr)));
+const FN={__sum:(...a)=>a.flat().reduce((s,x)=>s+x,0),__max:(...a)=>Math.max(...a.flat()),__min:(...a)=>Math.min(...a.flat()),
+          __abs:x=>Math.abs(x),__round:(x,d)=>{const p=10**(d||0);return Math.sign(x)*Math.round(Math.abs(x)*p)/p;},__if:(c,a,b)=>c?a:(b===undefined?false:b)};
+// Przeliczona wartość komórki z formułą albo null (brak formuły / nieprzeliczalna).
+function recalc(cells,ref){
+  const F=cells._f;if(!F||!(ref in F))return null;
+  if(!cells._m)Object.defineProperty(cells,'_m',{value:{}});
+  const memo=cells._m;
+  const val=r=>{r=r.replace(/\$/g,'');if(r in memo)return memo[r];memo[r]=NaN;              // NaN chwilowo = ochrona przed cyklem
+    let v;if(r in F)v=evalF(F[r]);else{const x=cells[r];v=(x===undefined||x==='')?0:Number(x);}
+    return memo[r]=Number.isFinite(v)?v:NaN;};
+  const rng=(a,b)=>{const p=a.replace(/\$/g,'').match(/^([A-Z]+)(\d+)$/),q=b.replace(/\$/g,'').match(/^([A-Z]+)(\d+)$/);const out=[];
+    for(let c=colNum(p[1]);c<=colNum(q[1]);c++)for(let r=+p[2];r<=+q[2];r++)out.push(val(colLet(c)+r));return out;};
+  function evalF(f){
+    if(!/^[A-Z0-9$+\-*/^().,:<>=\s]*$/i.test(f))return NaN;
+    const js=f.replace(/(\$?[A-Z]{1,3}\$?\d+):(\$?[A-Z]{1,3}\$?\d+)/g,(m,a,b)=>'['+rng(a,b).join(',')+']')
+      .replace(REF_RE,m=>'('+val(m)+')')
+      .replace(/\b(SUM|MAX|MIN|ABS|ROUND|IF)\(/gi,(m,n)=>'__'+n.toLowerCase()+'(')
+      .replace(/\^/g,'**').replace(/<>/g,'!=').replace(/([^<>!=])=(?!=)/g,'$1==');
+    if(/[A-Za-z_]/.test(js.replace(/__(sum|max|min|abs|round|if)\(|NaN|\d[eE][+-]?\d+/g,'')))return NaN;   // nieobsługiwana funkcja/nazwa
+    try{return Number(Function(...Object.keys(FN),'return ('+js+');')(...Object.values(FN)));}catch(e){return NaN;}
+  }
+  const v=val(ref);return Number.isFinite(v)?v:null;
+}
+// Liczba z komórki „jak w Excelu": formuła → przeliczona (gdy się da), inaczej zapisana wartość.
+// onDiff(cached, calc, formula) — gdy zapisany wynik różni się od przeliczonego (> 0,005).
+function cellNum(cells,ref,onDiff){const cached=num(cells[ref]);const calc=recalc(cells,ref);if(calc===null)return cached;
+  if(onDiff&&(cached===null||Math.abs(calc-cached)>0.005))onDiff(cached,calc,cells._f[ref]);return calc;}
 
 /* ───────────────────────── helpery ───────────────────────── */
 const rowNum=ref=>+ref.match(/\d+$/)[0];
@@ -42,8 +98,9 @@ function r13List(cells){const out=[];for(const ref in cells){if(rowNum(ref)!==13
 // kolumny pasujące do budynku: filtruj po id, a gdy >1 i podano b.street — zawęź ulicą (substring).
 // Zwraca tablicę (0 = brak, 1 = OK, >1 = niejednoznaczne → wołający zgłasza błąd).
 function resolveCols(list,b){let c=list.filter(e=>e.id===String(b.id));if(c.length>1&&b.street)c=c.filter(e=>e.street&&e.street.includes(b.street));return c;}
-// "Różnica" licznika: wiersz+2 (Różnica), fallback końcowy-początkowy (legalizacja → tekst w +0/+1)
-function meterDiff(cells,anchorRow,col){const v2=num(cells[col+(anchorRow+2)]);if(v2!==null)return v2;const v0=num(cells[col+anchorRow]),v1=num(cells[col+(anchorRow+1)]);if(v0!==null&&v1!==null)return v1-v0;return null;}
+// "Różnica" licznika: wiersz+2 (Różnica), fallback końcowy-początkowy (legalizacja → tekst w +0/+1).
+// get(ref) → liczba|null: domyślnie zapisana wartość; build podaje cellNum (formuły przeliczone).
+function meterDiff(cells,anchorRow,col,get){get=get||(r=>num(cells[r]));const v2=get(col+(anchorRow+2));if(v2!==null)return v2;const v0=get(col+anchorRow),v1=get(col+(anchorRow+1));if(v0!==null&&v1!==null)return v1-v0;return null;}
 
 // kotwice wspólne dla wszystkich grup węzłów ZWM/ECO (zweryfikowane: EA1/N01, EA2/N01, EA3/N03, EA4/N06)
 function anchors(cells){
@@ -146,6 +203,7 @@ function build(cfg){
   const months=monthsBetween(cfg.from,cfg.to);
   const records=[], prices={}, temps={}, advances={}, areas={};
   const issues=[];
+  let recalcTiny=0; // formuły, których zapisany wynik różnił się od przeliczonego o ≤ 0,1 (zaokrąglenia)
   const order=[]; // kolejność budynków (źródło-major) do sortowania i m01Cols
   for(const src of cfg.sources) for(const b of src.buildings) order.push(b.name);
 
@@ -160,10 +218,15 @@ function build(cfg){
       const a=anchors(cells);
       const missReq=Object.entries(a).filter(([k,v])=>v==null&&!OPTIONAL_ANCHORS.has(k)).map(([k])=>k);
       if(missReq.length) issues.push(`${mo.key} [${src.node}]: brak wymaganych kotwic: ${missReq.join(', ')}`);
+      // liczby „jak w Excelu" (formuły przeliczone); nieaktualny zapisany wynik > 0,1 → PROBLEMY
+      const cn=ref=>cellNum(cells,ref,(cached,calc,fx)=>{
+        if(cached!==null&&Math.abs(calc-cached)<=0.1){recalcTiny++;return;}
+        issues.push(`${mo.key} [${src.node}] ${ref}: zapisany wynik formuły ${cached} ≠ po przeliczeniu ${Math.round(calc*1000)/1000} (=${fx}) — wzięto przeliczony (${path.basename(f)})`);
+      });
 
       // cena (wspólna na miesiąc) — z pierwszego źródła, które ją ma
       if(!priceSet && a.cena!=null){
-        let cv=null;for(const c of ['L','K','J','M','N','G','H','I']){const x=num(cells[c+a.cena]);if(x!==null){cv=x;break;}}
+        let cv=null;for(const c of ['L','K','J','M','N','G','H','I']){const x=cn(c+a.cena);if(x!==null){cv=x;break;}}
         if(cv!==null){prices[mo.key]=round2(cv);priceSet=true;}
       }
       for(const b of src.buildings){
@@ -171,13 +234,13 @@ function build(cfg){
         if(cands.length===0){issues.push(`${mo.key} [${src.node}]: brak kolumny dla ${b.name} (id="${b.id}"${b.street?', street="'+b.street+'"':''})`);continue;}
         if(cands.length>1){issues.push(`${mo.key} [${src.node}]: NIEJEDNOZNACZNE id="${b.id}" dla ${b.name} (${cands.map(c=>c.col).join(',')}) — dodaj street`);continue;}
         const col=cands[0].col;
-        if(a.temp!=null){const t=num(cells[col+a.temp]);if(t!==null)tCollect.push(t);}
-        const area = a.pow!=null?num(cells[col+a.pow]):null;
-        const coGj = a.co!=null?meterDiff(cells,a.co,col):null;
-        const cwuGj= a.cwu!=null?meterDiff(cells,a.cwu,col):null;
-        const woda = a.woda!=null?meterDiff(cells,a.woda,col):null;
-        const advCO = a.advCO!=null?num(cells[col+a.advCO]):null;
-        const advCWU= a.advCWU!=null?num(cells[col+a.advCWU]):null;
+        if(a.temp!=null){const t=cn(col+a.temp);if(t!==null)tCollect.push(t);}
+        const area = a.pow!=null?cn(col+a.pow):null;
+        const coGj = a.co!=null?meterDiff(cells,a.co,col,cn):null;
+        const cwuGj= a.cwu!=null?meterDiff(cells,a.cwu,col,cn):null;
+        const woda = a.woda!=null?meterDiff(cells,a.woda,col,cn):null;
+        const advCO = a.advCO!=null?cn(col+a.advCO):null;
+        const advCWU= a.advCWU!=null?cn(col+a.advCWU):null;
         if(area!==null)areas[b.name]=round2(area); // ostatni miesiąc nadpisze → wartość bieżąca
         if(coGj!==null||area!==null) records.push({building:b.name,medium:'CO', year:mo.y,month:mo.m,gj:round2(Math.max(0,coGj??0)), qty:area!==null?round2(area):0});
         if(cwuGj!==null||woda!==null) records.push({building:b.name,medium:'CWU',year:mo.y,month:mo.m,gj:round2(Math.max(0,cwuGj??0)),qty:woda!==null?round2(woda):0});
@@ -187,6 +250,7 @@ function build(cfg){
     }
     if(tCollect.length) temps[mo.key]=round1(tCollect.reduce((p,c)=>p+c,0)/tCollect.length);
   }
+  if(recalcTiny) issues.push(`przeliczone formuły z zapisanym wynikiem różnym o ≤ 0,1 (zaokrąglenia; wzięto przeliczone): ${recalcTiny}`);
 
   // Przeniesienie ostatniej stawki na miesiące PO `to` (np. trwający miesiąc bez raportu).
   // Spółdzielnia nie zmienia stawki w trwającym miesiącu, a raportu jeszcze nie ma → kopiujemy
@@ -309,4 +373,4 @@ function main(){
   if(cfg.validateAgainst){console.log();validate(out,refSnap,refLabel);}
 }
 if(require.main===module)main();
-else module.exports={loadCells,anchors,r13Map,r13List,resolveCols,colLetter,findRowByLabel,reportPath,reportDir,monthsBetween};
+else module.exports={loadCells,parseCells,recalc,cellNum,meterDiff,anchors,r13Map,r13List,resolveCols,colLetter,findRowByLabel,reportPath,reportDir,monthsBetween};

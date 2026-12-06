@@ -17,7 +17,11 @@ serwera i bez frameworka**, uruchamiany bezpośrednio z `file://`.
   produkcyjne pliki JS przez shim `window` i sprawdza silnik sygnatury HDD
   (fit OLS, kwantyl, sanity klimatologii, ścieżka end-to-end przez `P.forecastGJ`)
   na wartościach kontrolnych. Exit code ≠ 0 przy porażce. Node służy TYLKO do
-  testów i generatora klimatologii — aplikacja nadal działa bez niego.
+  testów i narzędzi w `tools/` (klimatologia, raport zbiorczy) — aplikacja nadal działa bez niego.
+- **Samotest importera:** `node tests/import-selftest.js` — przeliczanie formuł z raportów xlsx
+  (`recalc`/`cellNum` w [import/build-import.js](import/build-import.js)); tło w sekcji „Pułapki".
+- **Raport zbiorczy dla SM:** `node tools/raport-zbiorczy.js` → `export/` (zob. sekcja
+  „Raport dla SM").
 - **Backtest prognozy CO** (raport, nie test — zależy od danych):
   `node tests/backtest-co.js [katalog z import-*.json]` — „rolling origin" na
   plikach importu: decyzja w czerwcu (prognoza VI–XII) i w grudniu (prognoza
@@ -59,7 +63,10 @@ serwera i bez frameworka**, uruchamiany bezpośrednio z `file://`.
 | [js/kz.app.js](js/kz.app.js) | Orkiestracja: `P.update()`, `init()`, wszystkie listenery (ładowany OSTATNI) |
 | `css/kz.tokens / kz.layout / kz.components` | Tokeny (zmienne), layout, komponenty (jasny motyw) |
 | [tools/hdd-climate.js](tools/hdd-climate.js) | Generator `js/kz.climate.js` (Node, uruchamiany ręcznie przez dewelopera — NIE jest częścią aplikacji) |
+| [tools/raport-zbiorczy.js](tools/raport-zbiorczy.js) | Raport dla SM: wszystkie grupy z `import/import-*.json` w jednym XLSX (arkusz „Podsumowanie" + arkusz na grupę z `P.buildXLSX()`); Node, uruchamiany ręcznie |
+| `export/` | Wysłane do SM raporty zbiorcze (`zaliczki_wszystkie_grupy_RRRR-MM-DD.xlsx`) — commitowane, do wglądu w kolejnych miesiącach |
 | [tests/hdd-selftest.js](tests/hdd-selftest.js) | Samotest silnika sygnatury HDD i modelu IX/V (Node, bez frameworka) |
+| [tests/import-selftest.js](tests/import-selftest.js) | Samotest importera: przeliczanie formuł z raportów xlsx (Node, bez frameworka) |
 | [tests/backtest-co.js](tests/backtest-co.js) | Backtest prognozy CO na plikach importu (raport „rolling origin"; nie jest częścią samotestu) |
 
 ## Przepływ danych
@@ -151,16 +158,67 @@ Wykresy znaczą też **granice okresów rozliczeniowych** (helper `periodMarks` 
 
 Górny pasek kontekstu zredukowany do przycisków stanu (Wczytaj/Zapisz/Wyczyść); dawne kontrolki „Teraz"/budynek/medium/horyzont oraz prawy sidebar zostały **usunięte**.
 
+## Raport dla SM (forma oddawania stawek)
+
+Stawki oddajemy SM jako **jeden plik XLSX** z wszystkimi grupami węzłów — generuje go
+`node tools/raport-zbiorczy.js` (z importów `import/import-*.json`) do
+`export/zaliczki_wszystkie_grupy_RRRR-MM-DD.xlsx`. Istniejącego pliku nie nadpisuje; każdy
+wysłany raport zostaje w `export/` (commit) jako historia „co i kiedy proponowaliśmy".
+
+- **Arkusz 1 „Podsumowanie"** — tekst pod pismo przewodnie: **kilka prostych akapitów, po kilka
+  zdań, każdy z pogrubionym tytułem** — bez wypunktowań i bez żargonu („percentyl", „HDD",
+  „OLS"; P50/P80 tylko jako nazwy kolumn z objaśnieniem). Odbiorca to SM, nie analityk.
+  Akapity: **Cena ciepła** (obowiązująca taryfa i skok względem poprzedniej, założony dalszy
+  wzrost i z ilu miesięcy policzony, dlaczego nie z samej ostatniej podwyżki, od kiedy następna
+  zmiana); **Jak liczyliśmy zużycie** (CO w dwóch wariantach: P50 = zima przeciętna, P80 = zima
+  chłodniejsza niż 80% zim, liczby w tekście dla P80; CWU ze zwykłego trendu); **Zaliczki na
+  ogrzewanie (CO)** i **na ciepłą wodę (CWU)** (ile węzłów niżej / wyżej / bez zmian ±0,5%,
+  największa obniżka i podwyżka, łączna kwota vs obecne stawki); **Jak dobraliśmy stawki**
+  (bilans na koniec okresu, grupy ze wspólną stawką, co to „obecna stawka"); **Jak czytać
+  arkusze**. Lata/miesiące wyliczane z danych (pierwszy dobrany miesiąc, ostatnia cena).
+- **Arkusze grup** (jeden na grupę, nazwa np. „EA3-N04 ZP") — tabela CO, pod nią CWU:
+  dokładnie to, co przycisk raportu XLSX w aplikacji dla tej grupy (`P.buildXLSX()`).
+- **Ostatni arkusz „Szczegóły"** — dla nas, nie do pisma: tabela grup (niżej/wyżej/bez zmian
+  per grupa) i założenia techniczne (zakres danych, metoda, cena i trend, wersja).
+- **Uzgodnione ustawienia** (XII 2026; żyją w `state` configów importu, nie w narzędziu):
+  prognoza CO `'hdd'` (Opole) z modelem IX/V, **stawka CO w dwóch wariantach P50 / P80**
+  (statystyki i liczby w tekście — P80), CWU trend `'intensity'`, **trend cen 24 mies.** (`priceTrendMonths: 24`),
+  tryb rozliczenia M04 per grupa z configu (wspólna stawka: OP, ZP, BKW, CC).
+- **Co miesiąc:** nowy raport miesięczny → przebudować importy (`import/build-import.js`,
+  walidacja „✓ identyczne" dla starych miesięcy; w PROBLEMACH sprawdzić wpisy „zapisany wynik
+  formuły ≠ po przeliczeniu" — sygnał, że raport poprawiano bez przeliczenia) →
+  `node tools/raport-zbiorczy.js` → przejrzeć „Podsumowanie" → commit pliku z `export/`.
+  Statystyki „niższa/wyższa" porównują pierwszą dobraną stawkę (P80) z ostatnią ustaloną
+  (carry-forward z M03).
+
+## Pułapki
+
+### Raporty xlsx: zapisany wynik formuły bywa nieaktualny
+
+- xlsx trzyma obok formuły jej ostatni zapisany wynik; Excel przelicza go przy otwarciu,
+  parser — nie. Raport poprawiony bez przeliczenia daje parserowi stare liczby (XI 2026, BZ-1:
+  CO −15 298,66 zamiast 122,21 GJ → po klampowaniu 0). Dlatego importer **przelicza formuły
+  sam** (`recalc`/`cellNum` w [import/build-import.js](import/build-import.js)), a rozjazd
+  zgłasza w PROBLEMACH. Opis, audyt historii (czysta) i testy: [import/README.md](import/README.md),
+  `node tests/import-selftest.js`.
+- Formuły CO są różne (`R−R`, `MAX(0,R−R)`, `MAX(0,R−R−R)`, szacunki typu `116.43*0.83`) —
+  przeliczać formułę z pliku, **nie zakładać `LC1−LC2`**. Ręcznie wpisane „Różnica" to korekty
+  autora raportu — brać jak Excel.
+- Kosztów z raportów nie czytamy i nie należy: zapisane „Koszty stałe"/„KOSZT" są zaniżone
+  (godziny okresu L8 zapisane jako 0 w raportach z CeSiN). Koszt liczy kalkulator: GJ × cena.
+- Osobna sprawa: zera z awarii licznika (GR-09 VII–X 2021, FI-4b I–II 2022, SS-68 IV 2021,
+  BI-40 XII 2021–I 2022) — do rozważenia wyłączenie z uczenia modelu.
+
+### Wersja zapisana w czterech miejscach
+
+Wersja `1.3.0` jest zapisana w **czterech** miejscach, które trzeba synchronizować przy bumpie: `P.VERSION` w [js/kz.config.js](js/kz.config.js), nagłówek/stopka w [kalkulator-zaliczek.v1.3.html](kalkulator-zaliczek.v1.3.html), tytuł w README oraz **nazwa pliku HTML** (`…v1.3.html` — odzwierciedla wersję `major.minor`; przy bumpie zmienić nazwę i wszystkie linki do niej w README/CLAUDE). Uwaga: zmiana nazwy łamie istniejące zakładki/linki do starej nazwy.
+
 ## Konwencje
 
 - Komentarze i UI po **polsku** (z pełnymi znakami diakrytycznymi). Identyfikatory kodu po angielsku/jak w istniejącym kodzie.
 - W IIFE parametr nazywa się `P` (= `window.KZ`); w treści README ten sam namespace bywa pisany wprost jako `KZ`.
 - Formatowanie liczb przez `P.fmt` (locale `pl-PL`), nie ręcznie.
 - Klucze: cena i temperatura `"RRRR-MM"`, zaliczka `"budynek|medium|RRRR-MM"`, miesiąc bezwzględny `P.absM(y,m)` do porównań/okresów.
-
-## Uwaga o wersji
-
-Wersja `1.3.0` jest zapisana w **czterech** miejscach, które trzeba synchronizować przy bumpie: `P.VERSION` w [js/kz.config.js](js/kz.config.js), nagłówek/stopka w [kalkulator-zaliczek.v1.3.html](kalkulator-zaliczek.v1.3.html), tytuł w README oraz **nazwa pliku HTML** (`…v1.3.html` — odzwierciedla wersję `major.minor`; przy bumpie zmienić nazwę i wszystkie linki do niej w README/CLAUDE). Uwaga: zmiana nazwy łamie istniejące zakładki/linki do starej nazwy.
 
 ## TODO
 

@@ -1,7 +1,7 @@
 {
   "app": "kalkulator-zaliczek",
   "version": "1.0.0",
-  "savedAt": "2026-12-06T14:18:09.379Z",
+  "savedAt": "2026-12-06T14:51:51.460Z",
   "state": {
     "medium": "CO",
     "building": "FI-4a",
@@ -1521,7 +1521,7 @@
       "medium": "CO",
       "year": 2026,
       "month": 11,
-      "gj": 156.6,
+      "gj": 156.61,
       "qty": 4098.5
     },
     {

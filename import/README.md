@@ -144,6 +144,18 @@ je zmienić w aplikacji (select w M05); ponowne wczytanie importu przywraca wart
   **areas** (powierzchnia bieżąca per budynek).
 - Pułapka „Różnica": przy legalizacji licznika stan jest tekstem — wartość brana z wiersza
   Różnica (+2), z fallbackiem `koniec − początek`.
+- **Formuły są przeliczane („jak Excel")**: xlsx trzyma obok formuły jej ostatni ZAPISANY wynik,
+  a Excel przelicza go przy otwarciu. Zapisany wynik bywa nieaktualny — plik poprawiony bez
+  przeliczenia (XI 2026, EA3/N02, BZ-1: stan końcowy LC1 wpisany, a zapisane „Różnica"
+  −15 267,24 i CO −15 298,66 → po klampowaniu 0 zamiast 122,21 GJ). Dlatego silnik każdą
+  czytaną liczbę z formułą przelicza sam (`recalc`/`cellNum`: odwołania, + − * / ^, porównania,
+  SUM/MAX/MIN/ABS/ROUND/IF, formuły współdzielone), od wartości wpisanych. Rozjazd zapisany ≠
+  przeliczony > 0,1 → wpis w **PROBLEMY** (komórka, formuła, plik); drobne (zaokrąglenia) →
+  jedna linia zbiorcza. Formuła nieprzeliczalna (inna funkcja, odwołanie do tekstu) → zapisany
+  wynik, jak dawniej. Audyt 2020-01…2026-11 (925 raportów): jedyny istotny rozjazd to BZ-1 XI 2026.
+  Silnik NIE czyta kosztów, „Koszty stałe", „KOSZT" ani sum „razem" (koszt liczy kalkulator:
+  GJ × cena) — m.in. dlatego nie dotyczy go zapisane 0 godzin (L8) w raportach z CeSiN.
+  Testy: `node tests/import-selftest.js`.
 
 ## Dwa formaty raportów w czasie (obsłużone automatycznie)
 
