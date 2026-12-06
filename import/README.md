@@ -16,6 +16,7 @@ plikiem `raport_pracy_<ea>_<n0x>`, np. EA3/N04 · ZP. W configu grupie odpowiada
 | `build-import.js`      | Silnik: parser xlsx, preflight, build, walidacja regresji. **Nie wymaga edycji przy nowej grupie węzłów.** |
 | `config-<eaX-nYY>-<skrót>.js` | Konfiguracja zadania (co zbudować). Jeden plik per grupa węzłów. |
 | `import-<eaX-nYY>-<skrót>.json` | Wynik produkcyjny (wczytywany ręcznie w UI). |
+| `taryfa.js` | Ceny ciepła z taryfy na miesiące bez raportu — wspólne dla wszystkich grup (`tariffPrices`). |
 
 **12 grup węzłów SM Opole** (komplet; nazwa węzła w kalkulatorze = skrót ulicy + numer z R13):
 
@@ -69,6 +70,7 @@ module.exports = {
   from: '2023-01', to: '2026-11',
   carryAdvanceTo: '2026-12',           // opcjonalnie: powiel ostatnią stawkę na miesiące po `to`
                                        // (trwający miesiąc bez raportu) — tylko advances
+  tariffPrices: require('./taryfa.js'), // opcjonalnie: ceny ciepła z taryfy na miesiące bez raportu
   validateAgainst: 'import-xxx.json',  // opcjonalnie: regresja nowego buildu vs wersja na dysku
   mergedAdvances: true,                // opcjonalnie: grupa rozliczana WSPÓLNĄ stawką →
                                        // domyślny wybór M04 = „Łącznie (wszystkie budynki)"
@@ -96,6 +98,16 @@ wskazanego (np. `'2026-06'`). Dotyka **tylko `advances`** — żadnych rekordów
 tych miesięcy (raportu jeszcze nie ma). Dzięki temu build jest w pełni odtwarzalny i nie trzeba
 ręcznie dopisywać stawki za trwający miesiąc. Budynek bez żadnej stawki w zakresie → pomijany
 (nie wymyślamy wartości).
+
+**`tariffPrices`** (opcjonalna): `{ 'RRRR-MM': zł/GJ }` — cena ciepła z taryfy znanej z góry,
+zanim przyjdzie raport (np. zmiana taryfy od 2026-12). Wpis uzupełnia cenę **tylko tam, gdzie
+raport jej nie dał** (w praktyce miesiące po `to`); gdy raport ma cenę, raport wygrywa, a
+rozbieżność trafia do PROBLEMÓW. W aplikacji cena ma carry-forward, więc wystarczy miesiąc zmiany
+— obowiązuje do kolejnego wpisu. Taryfa jest wspólna dla SM Opole, dlatego trzymamy ją w jednym
+pliku [`taryfa.js`](taryfa.js), a configi robią `tariffPrices: require('./taryfa.js')`. Nowa
+taryfa = nowy wpis w `taryfa.js` + przebudowa importów. Kalkulator dobiera tylko **składnik
+zmienny** zaliczek (koszt = GJ × cena ciepła); opłata za moc i nośnik są poza nim — w
+`taryfa.js` zapisane tylko informacyjnie.
 
 ### Kluczowe zasady
 

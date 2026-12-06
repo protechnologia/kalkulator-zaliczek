@@ -14,6 +14,7 @@ module.exports = {
   from: '2020-01', // raporty BR od 2020.01 (2018.01 to inny format „Okresowy raport" z innymi id — niekompatybilny)
   to:   '2026-11',
   carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
+  tariffPrices: require('./taryfa.js'), // ceny ciepła z taryfy na miesiące bez raportu (wspólne dla SM Opole)
   validateAgainst: 'import-ea2-n01-br.json', // regresja: nowy build vs wersja na dysku (budynki wspólne)
   sources: [
     {

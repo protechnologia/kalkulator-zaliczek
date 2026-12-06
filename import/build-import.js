@@ -103,6 +103,7 @@ function preflight(cfg){
   let hard=0;
   console.log('═══ PREFLIGHT ═══');
   console.log('Zakres:',cfg.from,'…',cfg.to,'  ('+months.length+' mies.)   Plik wynikowy:',cfg.outFile);
+  if(cfg.tariffPrices)console.log('Taryfa (tariffPrices, cena ciepła [zł/GJ]):',Object.entries(cfg.tariffPrices).map(([k,v])=>k+' → '+v).join(', ')||'—');
   // globalna unikalność nazw
   const names=cfg.sources.flatMap(s=>s.buildings.map(b=>b.name));
   const dup=names.filter((n,i)=>names.indexOf(n)!==i);
@@ -198,6 +199,21 @@ function build(cfg){
       for(const mo of months){const k=`${b}|${med}|${mo.key}`;if(k in advances)last=advances[k];}
       if(last===null)continue; // brak jakiejkolwiek stawki (np. stare miesiące) → nie wymyślamy
       for(const mo of extra){const k=`${b}|${med}|${mo.key}`;if(!(k in advances))advances[k]=last;}
+    }
+  }
+
+  // Ceny ciepła z taryfy (`tariffPrices: {'RRRR-MM': zł/GJ}`) — zmiana taryfy znana z góry, zanim
+  // przyjdzie raport (np. od 2026-12). Wpis uzupełnia cenę TYLKO tam, gdzie raport jej nie dał
+  // (w praktyce miesiące po `to`); gdy raport ma cenę, raport wygrywa, a rozbieżność trafia do
+  // PROBLEMÓW (taryfa w configu nieaktualna albo raport błędny). W aplikacji cena ma carry-forward
+  // (P.getPrice), więc wystarczy wpis miesiąca zmiany — obowiązuje do następnego wpisu.
+  if(cfg.tariffPrices){
+    const abs=ym=>{const p=parseYM(ym);return p.y*12+p.m;};
+    for(const [k,v] of Object.entries(cfg.tariffPrices)){
+      if(!/^\d{4}-\d{2}$/.test(k)||typeof v!=='number'||!(v>0)){issues.push(`tariffPrices: zły wpis ${k}=${v} (oczekiwane 'RRRR-MM': liczba > 0)`);continue;}
+      if(abs(k)<abs(cfg.from))continue; // przed zakresem — nie dotyczy tego importu
+      if(!(k in prices))prices[k]=round2(v);
+      else if(prices[k]!==round2(v))issues.push(`${k}: cena z raportu ${prices[k]} ≠ taryfa w configu ${round2(v)} — wzięto raport`);
     }
   }
 

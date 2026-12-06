@@ -14,6 +14,7 @@ module.exports = {
   from: '2021-12', // EA4 — raporty dopiero od 2021.12 (krótsza historia)
   to:   '2026-11',
   carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
+  tariffPrices: require('./taryfa.js'), // ceny ciepła z taryfy na miesiące bez raportu (wspólne dla SM Opole)
   validateAgainst: 'import-ea4-n03-cc.json', // regresja: nowy build vs wersja na dysku (pomijane przy 1. buildzie)
   mergedAdvances: true, // grupa rozliczana WSPÓLNĄ stawką → M04 domyślnie „Łącznie (wszystkie budynki)"
   sources: [
