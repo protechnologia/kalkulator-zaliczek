@@ -1,12 +1,12 @@
 {
   "app": "kalkulator-zaliczek",
   "version": "1.0.0",
-  "savedAt": "2026-06-23T11:22:59.785Z",
+  "savedAt": "2026-12-06T09:55:05.730Z",
   "state": {
     "medium": "CO",
     "building": "CH-11",
     "asOfYear": 2026,
-    "asOfMonth": 5,
+    "asOfMonth": 11,
     "horizon": "current",
     "periodStartCO": 1,
     "periodStartCWU": 1,
@@ -1008,6 +1008,114 @@
     },
     {
       "id": "r109",
+      "building": "CH-11",
+      "medium": "CO",
+      "year": 2026,
+      "month": 6,
+      "gj": 0,
+      "qty": 1341
+    },
+    {
+      "id": "r110",
+      "building": "CH-11",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 6,
+      "gj": 15.93,
+      "qty": 60.16
+    },
+    {
+      "id": "r111",
+      "building": "CH-11",
+      "medium": "CO",
+      "year": 2026,
+      "month": 7,
+      "gj": 0,
+      "qty": 1341
+    },
+    {
+      "id": "r112",
+      "building": "CH-11",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 7,
+      "gj": 15.44,
+      "qty": 57.47
+    },
+    {
+      "id": "r113",
+      "building": "CH-11",
+      "medium": "CO",
+      "year": 2026,
+      "month": 8,
+      "gj": 0,
+      "qty": 1341
+    },
+    {
+      "id": "r114",
+      "building": "CH-11",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 8,
+      "gj": 14.66,
+      "qty": 56.14
+    },
+    {
+      "id": "r115",
+      "building": "CH-11",
+      "medium": "CO",
+      "year": 2026,
+      "month": 9,
+      "gj": 6.8,
+      "qty": 1341
+    },
+    {
+      "id": "r116",
+      "building": "CH-11",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 9,
+      "gj": 16.13,
+      "qty": 64.14
+    },
+    {
+      "id": "r117",
+      "building": "CH-11",
+      "medium": "CO",
+      "year": 2026,
+      "month": 10,
+      "gj": 24.07,
+      "qty": 1341
+    },
+    {
+      "id": "r118",
+      "building": "CH-11",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 10,
+      "gj": 17.67,
+      "qty": 67.94
+    },
+    {
+      "id": "r119",
+      "building": "CH-11",
+      "medium": "CO",
+      "year": 2026,
+      "month": 11,
+      "gj": 52.68,
+      "qty": 1341
+    },
+    {
+      "id": "r120",
+      "building": "CH-11",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 11,
+      "gj": 17.99,
+      "qty": 65.91
+    },
+    {
+      "id": "r121",
       "building": "CI-10",
       "medium": "CO",
       "year": 2021,
@@ -1016,7 +1124,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r110",
+      "id": "r122",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2021,
@@ -1025,7 +1133,7 @@
       "qty": 116.26
     },
     {
-      "id": "r111",
+      "id": "r123",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1034,7 +1142,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r112",
+      "id": "r124",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1043,7 +1151,7 @@
       "qty": 110.85
     },
     {
-      "id": "r113",
+      "id": "r125",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1052,7 +1160,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r114",
+      "id": "r126",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1061,7 +1169,7 @@
       "qty": 100.63
     },
     {
-      "id": "r115",
+      "id": "r127",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1070,7 +1178,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r116",
+      "id": "r128",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1079,7 +1187,7 @@
       "qty": 117.07
     },
     {
-      "id": "r117",
+      "id": "r129",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1088,7 +1196,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r118",
+      "id": "r130",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1097,7 +1205,7 @@
       "qty": 111.28
     },
     {
-      "id": "r119",
+      "id": "r131",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1106,7 +1214,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r120",
+      "id": "r132",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1115,7 +1223,7 @@
       "qty": 111.06
     },
     {
-      "id": "r121",
+      "id": "r133",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1124,7 +1232,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r122",
+      "id": "r134",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1133,7 +1241,7 @@
       "qty": 106.42
     },
     {
-      "id": "r123",
+      "id": "r135",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1142,7 +1250,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r124",
+      "id": "r136",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1151,7 +1259,7 @@
       "qty": 95.28
     },
     {
-      "id": "r125",
+      "id": "r137",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1160,7 +1268,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r126",
+      "id": "r138",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1169,7 +1277,7 @@
       "qty": 95.79
     },
     {
-      "id": "r127",
+      "id": "r139",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1178,7 +1286,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r128",
+      "id": "r140",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1187,7 +1295,7 @@
       "qty": 93.74
     },
     {
-      "id": "r129",
+      "id": "r141",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1196,7 +1304,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r130",
+      "id": "r142",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1205,7 +1313,7 @@
       "qty": 104.11
     },
     {
-      "id": "r131",
+      "id": "r143",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1214,7 +1322,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r132",
+      "id": "r144",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1223,7 +1331,7 @@
       "qty": 101.58
     },
     {
-      "id": "r133",
+      "id": "r145",
       "building": "CI-10",
       "medium": "CO",
       "year": 2022,
@@ -1232,7 +1340,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r134",
+      "id": "r146",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2022,
@@ -1241,7 +1349,7 @@
       "qty": 108.13
     },
     {
-      "id": "r135",
+      "id": "r147",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1250,7 +1358,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r136",
+      "id": "r148",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1259,7 +1367,7 @@
       "qty": 105.07
     },
     {
-      "id": "r137",
+      "id": "r149",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1268,7 +1376,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r138",
+      "id": "r150",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1277,7 +1385,7 @@
       "qty": 98.58
     },
     {
-      "id": "r139",
+      "id": "r151",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1286,7 +1394,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r140",
+      "id": "r152",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1295,7 +1403,7 @@
       "qty": 107.63
     },
     {
-      "id": "r141",
+      "id": "r153",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1304,7 +1412,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r142",
+      "id": "r154",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1313,7 +1421,7 @@
       "qty": 101.5
     },
     {
-      "id": "r143",
+      "id": "r155",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1322,7 +1430,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r144",
+      "id": "r156",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1331,7 +1439,7 @@
       "qty": 101.9
     },
     {
-      "id": "r145",
+      "id": "r157",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1340,7 +1448,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r146",
+      "id": "r158",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1349,7 +1457,7 @@
       "qty": 96.87
     },
     {
-      "id": "r147",
+      "id": "r159",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1358,7 +1466,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r148",
+      "id": "r160",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1367,7 +1475,7 @@
       "qty": 91.49
     },
     {
-      "id": "r149",
+      "id": "r161",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1376,7 +1484,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r150",
+      "id": "r162",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1385,7 +1493,7 @@
       "qty": 89.87
     },
     {
-      "id": "r151",
+      "id": "r163",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1394,7 +1502,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r152",
+      "id": "r164",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1403,7 +1511,7 @@
       "qty": 85.28
     },
     {
-      "id": "r153",
+      "id": "r165",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1412,7 +1520,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r154",
+      "id": "r166",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1421,7 +1529,7 @@
       "qty": 93.35
     },
     {
-      "id": "r155",
+      "id": "r167",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1430,7 +1538,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r156",
+      "id": "r168",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1439,7 +1547,7 @@
       "qty": 94.43
     },
     {
-      "id": "r157",
+      "id": "r169",
       "building": "CI-10",
       "medium": "CO",
       "year": 2023,
@@ -1448,7 +1556,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r158",
+      "id": "r170",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2023,
@@ -1457,7 +1565,7 @@
       "qty": 105.31
     },
     {
-      "id": "r159",
+      "id": "r171",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1466,7 +1574,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r160",
+      "id": "r172",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1475,7 +1583,7 @@
       "qty": 101.69
     },
     {
-      "id": "r161",
+      "id": "r173",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1484,7 +1592,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r162",
+      "id": "r174",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1493,7 +1601,7 @@
       "qty": 105.65
     },
     {
-      "id": "r163",
+      "id": "r175",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1502,7 +1610,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r164",
+      "id": "r176",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1511,7 +1619,7 @@
       "qty": 108.68
     },
     {
-      "id": "r165",
+      "id": "r177",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1520,7 +1628,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r166",
+      "id": "r178",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1529,7 +1637,7 @@
       "qty": 106.5
     },
     {
-      "id": "r167",
+      "id": "r179",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1538,7 +1646,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r168",
+      "id": "r180",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1547,7 +1655,7 @@
       "qty": 108.51
     },
     {
-      "id": "r169",
+      "id": "r181",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1556,7 +1664,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r170",
+      "id": "r182",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1565,7 +1673,7 @@
       "qty": 98.29
     },
     {
-      "id": "r171",
+      "id": "r183",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1574,7 +1682,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r172",
+      "id": "r184",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1583,7 +1691,7 @@
       "qty": 96.29
     },
     {
-      "id": "r173",
+      "id": "r185",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1592,7 +1700,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r174",
+      "id": "r186",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1601,7 +1709,7 @@
       "qty": 88.66
     },
     {
-      "id": "r175",
+      "id": "r187",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1610,7 +1718,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r176",
+      "id": "r188",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1619,7 +1727,7 @@
       "qty": 100.61
     },
     {
-      "id": "r177",
+      "id": "r189",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1628,7 +1736,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r178",
+      "id": "r190",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1637,7 +1745,7 @@
       "qty": 105.13
     },
     {
-      "id": "r179",
+      "id": "r191",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1646,7 +1754,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r180",
+      "id": "r192",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1655,7 +1763,7 @@
       "qty": 105.01
     },
     {
-      "id": "r181",
+      "id": "r193",
       "building": "CI-10",
       "medium": "CO",
       "year": 2024,
@@ -1664,7 +1772,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r182",
+      "id": "r194",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2024,
@@ -1673,7 +1781,7 @@
       "qty": 116.56
     },
     {
-      "id": "r183",
+      "id": "r195",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1682,7 +1790,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r184",
+      "id": "r196",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1691,7 +1799,7 @@
       "qty": 103.97
     },
     {
-      "id": "r185",
+      "id": "r197",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1700,7 +1808,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r186",
+      "id": "r198",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1709,7 +1817,7 @@
       "qty": 99.07
     },
     {
-      "id": "r187",
+      "id": "r199",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1718,7 +1826,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r188",
+      "id": "r200",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1727,7 +1835,7 @@
       "qty": 106.34
     },
     {
-      "id": "r189",
+      "id": "r201",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1736,7 +1844,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r190",
+      "id": "r202",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1745,7 +1853,7 @@
       "qty": 102.59
     },
     {
-      "id": "r191",
+      "id": "r203",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1754,7 +1862,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r192",
+      "id": "r204",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1763,7 +1871,7 @@
       "qty": 105.22
     },
     {
-      "id": "r193",
+      "id": "r205",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1772,7 +1880,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r194",
+      "id": "r206",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1781,7 +1889,7 @@
       "qty": 94.52
     },
     {
-      "id": "r195",
+      "id": "r207",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1790,7 +1898,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r196",
+      "id": "r208",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1799,7 +1907,7 @@
       "qty": 93.8
     },
     {
-      "id": "r197",
+      "id": "r209",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1808,7 +1916,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r198",
+      "id": "r210",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1817,7 +1925,7 @@
       "qty": 98.63
     },
     {
-      "id": "r199",
+      "id": "r211",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1826,7 +1934,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r200",
+      "id": "r212",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1835,7 +1943,7 @@
       "qty": 91.2
     },
     {
-      "id": "r201",
+      "id": "r213",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1844,7 +1952,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r202",
+      "id": "r214",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1853,7 +1961,7 @@
       "qty": 103
     },
     {
-      "id": "r203",
+      "id": "r215",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1862,7 +1970,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r204",
+      "id": "r216",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1871,7 +1979,7 @@
       "qty": 101.85
     },
     {
-      "id": "r205",
+      "id": "r217",
       "building": "CI-10",
       "medium": "CO",
       "year": 2025,
@@ -1880,7 +1988,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r206",
+      "id": "r218",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2025,
@@ -1889,7 +1997,7 @@
       "qty": 107.48
     },
     {
-      "id": "r207",
+      "id": "r219",
       "building": "CI-10",
       "medium": "CO",
       "year": 2026,
@@ -1898,7 +2006,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r208",
+      "id": "r220",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2026,
@@ -1907,7 +2015,7 @@
       "qty": 104.13
     },
     {
-      "id": "r209",
+      "id": "r221",
       "building": "CI-10",
       "medium": "CO",
       "year": 2026,
@@ -1916,7 +2024,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r210",
+      "id": "r222",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2026,
@@ -1925,7 +2033,7 @@
       "qty": 93.51
     },
     {
-      "id": "r211",
+      "id": "r223",
       "building": "CI-10",
       "medium": "CO",
       "year": 2026,
@@ -1934,7 +2042,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r212",
+      "id": "r224",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2026,
@@ -1943,7 +2051,7 @@
       "qty": 113.48
     },
     {
-      "id": "r213",
+      "id": "r225",
       "building": "CI-10",
       "medium": "CO",
       "year": 2026,
@@ -1952,7 +2060,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r214",
+      "id": "r226",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2026,
@@ -1961,7 +2069,7 @@
       "qty": 101.37
     },
     {
-      "id": "r215",
+      "id": "r227",
       "building": "CI-10",
       "medium": "CO",
       "year": 2026,
@@ -1970,7 +2078,7 @@
       "qty": 2072.85
     },
     {
-      "id": "r216",
+      "id": "r228",
       "building": "CI-10",
       "medium": "CWU",
       "year": 2026,
@@ -1979,7 +2087,115 @@
       "qty": 101.61
     },
     {
-      "id": "r217",
+      "id": "r229",
+      "building": "CI-10",
+      "medium": "CO",
+      "year": 2026,
+      "month": 6,
+      "gj": 0,
+      "qty": 2072.85
+    },
+    {
+      "id": "r230",
+      "building": "CI-10",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 6,
+      "gj": 25.76,
+      "qty": 97
+    },
+    {
+      "id": "r231",
+      "building": "CI-10",
+      "medium": "CO",
+      "year": 2026,
+      "month": 7,
+      "gj": 0,
+      "qty": 2072.85
+    },
+    {
+      "id": "r232",
+      "building": "CI-10",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 7,
+      "gj": 23.83,
+      "qty": 90.72
+    },
+    {
+      "id": "r233",
+      "building": "CI-10",
+      "medium": "CO",
+      "year": 2026,
+      "month": 8,
+      "gj": 0,
+      "qty": 2072.85
+    },
+    {
+      "id": "r234",
+      "building": "CI-10",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 8,
+      "gj": 22.51,
+      "qty": 85.06
+    },
+    {
+      "id": "r235",
+      "building": "CI-10",
+      "medium": "CO",
+      "year": 2026,
+      "month": 9,
+      "gj": 8.29,
+      "qty": 2072.85
+    },
+    {
+      "id": "r236",
+      "building": "CI-10",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 9,
+      "gj": 23.2,
+      "qty": 82.81
+    },
+    {
+      "id": "r237",
+      "building": "CI-10",
+      "medium": "CO",
+      "year": 2026,
+      "month": 10,
+      "gj": 33.35,
+      "qty": 2072.85
+    },
+    {
+      "id": "r238",
+      "building": "CI-10",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 10,
+      "gj": 26.84,
+      "qty": 95.2
+    },
+    {
+      "id": "r239",
+      "building": "CI-10",
+      "medium": "CO",
+      "year": 2026,
+      "month": 11,
+      "gj": 79.84,
+      "qty": 2072.85
+    },
+    {
+      "id": "r240",
+      "building": "CI-10",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 11,
+      "gj": 27.07,
+      "qty": 94.85
+    },
+    {
+      "id": "r241",
       "building": "CI-20",
       "medium": "CO",
       "year": 2021,
@@ -1988,7 +2204,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r218",
+      "id": "r242",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2021,
@@ -1997,7 +2213,7 @@
       "qty": 73
     },
     {
-      "id": "r219",
+      "id": "r243",
       "building": "CI-20",
       "medium": "CO",
       "year": 2022,
@@ -2006,7 +2222,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r220",
+      "id": "r244",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2022,
@@ -2015,7 +2231,7 @@
       "qty": 68.65
     },
     {
-      "id": "r221",
+      "id": "r245",
       "building": "CI-20",
       "medium": "CO",
       "year": 2022,
@@ -2024,7 +2240,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r222",
+      "id": "r246",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2022,
@@ -2033,7 +2249,7 @@
       "qty": 63.95
     },
     {
-      "id": "r223",
+      "id": "r247",
       "building": "CI-20",
       "medium": "CO",
       "year": 2022,
@@ -2042,7 +2258,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r224",
+      "id": "r248",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2022,
@@ -2051,7 +2267,7 @@
       "qty": 72.59
     },
     {
-      "id": "r225",
+      "id": "r249",
       "building": "CI-20",
       "medium": "CO",
       "year": 2022,
@@ -2060,7 +2276,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r226",
+      "id": "r250",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2022,
@@ -2069,7 +2285,7 @@
       "qty": 72.01
     },
     {
-      "id": "r227",
+      "id": "r251",
       "building": "CI-20",
       "medium": "CO",
       "year": 2022,
@@ -2078,7 +2294,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r228",
+      "id": "r252",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2022,
@@ -2087,7 +2303,7 @@
       "qty": 65.46
     },
     {
-      "id": "r229",
+      "id": "r253",
       "building": "CI-20",
       "medium": "CO",
       "year": 2022,
@@ -2096,7 +2312,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r230",
+      "id": "r254",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2022,
@@ -2105,226 +2321,10 @@
       "qty": 69.7
     },
     {
-      "id": "r231",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2022,
-      "month": 7,
-      "gj": 1.11,
-      "qty": 1376.7
-    },
-    {
-      "id": "r232",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2022,
-      "month": 7,
-      "gj": 18.34,
-      "qty": 64.14
-    },
-    {
-      "id": "r233",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2022,
-      "month": 8,
-      "gj": 1.1,
-      "qty": 1376.7
-    },
-    {
-      "id": "r234",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2022,
-      "month": 8,
-      "gj": 16.89,
-      "qty": 58.27
-    },
-    {
-      "id": "r235",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2022,
-      "month": 9,
-      "gj": 11.9,
-      "qty": 1376.7
-    },
-    {
-      "id": "r236",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2022,
-      "month": 9,
-      "gj": 16.01,
-      "qty": 60.81
-    },
-    {
-      "id": "r237",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2022,
-      "month": 10,
-      "gj": 22.79,
-      "qty": 1376.7
-    },
-    {
-      "id": "r238",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2022,
-      "month": 10,
-      "gj": 19.89,
-      "qty": 67.43
-    },
-    {
-      "id": "r239",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2022,
-      "month": 11,
-      "gj": 46.15,
-      "qty": 1376.7
-    },
-    {
-      "id": "r240",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2022,
-      "month": 11,
-      "gj": 20.16,
-      "qty": 64.2
-    },
-    {
-      "id": "r241",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2022,
-      "month": 12,
-      "gj": 71.35,
-      "qty": 1376.7
-    },
-    {
-      "id": "r242",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2022,
-      "month": 12,
-      "gj": 23.72,
-      "qty": 76.12
-    },
-    {
-      "id": "r243",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2023,
-      "month": 1,
-      "gj": 59.16,
-      "qty": 1376.7
-    },
-    {
-      "id": "r244",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2023,
-      "month": 1,
-      "gj": 22.33,
-      "qty": 70.26
-    },
-    {
-      "id": "r245",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2023,
-      "month": 2,
-      "gj": 58.84,
-      "qty": 1376.7
-    },
-    {
-      "id": "r246",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2023,
-      "month": 2,
-      "gj": 20.49,
-      "qty": 63.32
-    },
-    {
-      "id": "r247",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2023,
-      "month": 3,
-      "gj": 46,
-      "qty": 1376.7
-    },
-    {
-      "id": "r248",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2023,
-      "month": 3,
-      "gj": 23.15,
-      "qty": 75.72
-    },
-    {
-      "id": "r249",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2023,
-      "month": 4,
-      "gj": 31.4,
-      "qty": 1376.7
-    },
-    {
-      "id": "r250",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2023,
-      "month": 4,
-      "gj": 21.3,
-      "qty": 68.05
-    },
-    {
-      "id": "r251",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2023,
-      "month": 5,
-      "gj": 11.33,
-      "qty": 1376.7
-    },
-    {
-      "id": "r252",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2023,
-      "month": 5,
-      "gj": 20.48,
-      "qty": 65.39
-    },
-    {
-      "id": "r253",
-      "building": "CI-20",
-      "medium": "CO",
-      "year": 2023,
-      "month": 6,
-      "gj": 1.23,
-      "qty": 1376.7
-    },
-    {
-      "id": "r254",
-      "building": "CI-20",
-      "medium": "CWU",
-      "year": 2023,
-      "month": 6,
-      "gj": 18.2,
-      "qty": 62.69
-    },
-    {
       "id": "r255",
       "building": "CI-20",
       "medium": "CO",
-      "year": 2023,
+      "year": 2022,
       "month": 7,
       "gj": 1.11,
       "qty": 1376.7
@@ -2333,13 +2333,229 @@
       "id": "r256",
       "building": "CI-20",
       "medium": "CWU",
+      "year": 2022,
+      "month": 7,
+      "gj": 18.34,
+      "qty": 64.14
+    },
+    {
+      "id": "r257",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2022,
+      "month": 8,
+      "gj": 1.1,
+      "qty": 1376.7
+    },
+    {
+      "id": "r258",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2022,
+      "month": 8,
+      "gj": 16.89,
+      "qty": 58.27
+    },
+    {
+      "id": "r259",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2022,
+      "month": 9,
+      "gj": 11.9,
+      "qty": 1376.7
+    },
+    {
+      "id": "r260",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2022,
+      "month": 9,
+      "gj": 16.01,
+      "qty": 60.81
+    },
+    {
+      "id": "r261",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2022,
+      "month": 10,
+      "gj": 22.79,
+      "qty": 1376.7
+    },
+    {
+      "id": "r262",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2022,
+      "month": 10,
+      "gj": 19.89,
+      "qty": 67.43
+    },
+    {
+      "id": "r263",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2022,
+      "month": 11,
+      "gj": 46.15,
+      "qty": 1376.7
+    },
+    {
+      "id": "r264",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2022,
+      "month": 11,
+      "gj": 20.16,
+      "qty": 64.2
+    },
+    {
+      "id": "r265",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2022,
+      "month": 12,
+      "gj": 71.35,
+      "qty": 1376.7
+    },
+    {
+      "id": "r266",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2022,
+      "month": 12,
+      "gj": 23.72,
+      "qty": 76.12
+    },
+    {
+      "id": "r267",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2023,
+      "month": 1,
+      "gj": 59.16,
+      "qty": 1376.7
+    },
+    {
+      "id": "r268",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2023,
+      "month": 1,
+      "gj": 22.33,
+      "qty": 70.26
+    },
+    {
+      "id": "r269",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2023,
+      "month": 2,
+      "gj": 58.84,
+      "qty": 1376.7
+    },
+    {
+      "id": "r270",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2023,
+      "month": 2,
+      "gj": 20.49,
+      "qty": 63.32
+    },
+    {
+      "id": "r271",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2023,
+      "month": 3,
+      "gj": 46,
+      "qty": 1376.7
+    },
+    {
+      "id": "r272",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2023,
+      "month": 3,
+      "gj": 23.15,
+      "qty": 75.72
+    },
+    {
+      "id": "r273",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2023,
+      "month": 4,
+      "gj": 31.4,
+      "qty": 1376.7
+    },
+    {
+      "id": "r274",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2023,
+      "month": 4,
+      "gj": 21.3,
+      "qty": 68.05
+    },
+    {
+      "id": "r275",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2023,
+      "month": 5,
+      "gj": 11.33,
+      "qty": 1376.7
+    },
+    {
+      "id": "r276",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2023,
+      "month": 5,
+      "gj": 20.48,
+      "qty": 65.39
+    },
+    {
+      "id": "r277",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2023,
+      "month": 6,
+      "gj": 1.23,
+      "qty": 1376.7
+    },
+    {
+      "id": "r278",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2023,
+      "month": 6,
+      "gj": 18.2,
+      "qty": 62.69
+    },
+    {
+      "id": "r279",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2023,
+      "month": 7,
+      "gj": 1.11,
+      "qty": 1376.7
+    },
+    {
+      "id": "r280",
+      "building": "CI-20",
+      "medium": "CWU",
       "year": 2023,
       "month": 7,
       "gj": 17.72,
       "qty": 62.64
     },
     {
-      "id": "r257",
+      "id": "r281",
       "building": "CI-20",
       "medium": "CO",
       "year": 2023,
@@ -2348,7 +2564,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r258",
+      "id": "r282",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2023,
@@ -2357,7 +2573,7 @@
       "qty": 68.67
     },
     {
-      "id": "r259",
+      "id": "r283",
       "building": "CI-20",
       "medium": "CO",
       "year": 2023,
@@ -2366,7 +2582,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r260",
+      "id": "r284",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2023,
@@ -2375,7 +2591,7 @@
       "qty": 65.48
     },
     {
-      "id": "r261",
+      "id": "r285",
       "building": "CI-20",
       "medium": "CO",
       "year": 2023,
@@ -2384,7 +2600,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r262",
+      "id": "r286",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2023,
@@ -2393,7 +2609,7 @@
       "qty": 72.38
     },
     {
-      "id": "r263",
+      "id": "r287",
       "building": "CI-20",
       "medium": "CO",
       "year": 2023,
@@ -2402,7 +2618,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r264",
+      "id": "r288",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2023,
@@ -2411,7 +2627,7 @@
       "qty": 69.22
     },
     {
-      "id": "r265",
+      "id": "r289",
       "building": "CI-20",
       "medium": "CO",
       "year": 2023,
@@ -2420,7 +2636,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r266",
+      "id": "r290",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2023,
@@ -2429,7 +2645,7 @@
       "qty": 79
     },
     {
-      "id": "r267",
+      "id": "r291",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2438,7 +2654,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r268",
+      "id": "r292",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2447,7 +2663,7 @@
       "qty": 69.09
     },
     {
-      "id": "r269",
+      "id": "r293",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2456,7 +2672,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r270",
+      "id": "r294",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2465,7 +2681,7 @@
       "qty": 60.95
     },
     {
-      "id": "r271",
+      "id": "r295",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2474,7 +2690,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r272",
+      "id": "r296",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2483,7 +2699,7 @@
       "qty": 70.61
     },
     {
-      "id": "r273",
+      "id": "r297",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2492,7 +2708,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r274",
+      "id": "r298",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2501,7 +2717,7 @@
       "qty": 63.43
     },
     {
-      "id": "r275",
+      "id": "r299",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2510,7 +2726,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r276",
+      "id": "r300",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2519,7 +2735,7 @@
       "qty": 64.53
     },
     {
-      "id": "r277",
+      "id": "r301",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2528,7 +2744,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r278",
+      "id": "r302",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2537,7 +2753,7 @@
       "qty": 59.07
     },
     {
-      "id": "r279",
+      "id": "r303",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2546,7 +2762,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r280",
+      "id": "r304",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2555,7 +2771,7 @@
       "qty": 61.29
     },
     {
-      "id": "r281",
+      "id": "r305",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2564,7 +2780,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r282",
+      "id": "r306",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2573,7 +2789,7 @@
       "qty": 58.58
     },
     {
-      "id": "r283",
+      "id": "r307",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2582,7 +2798,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r284",
+      "id": "r308",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2591,7 +2807,7 @@
       "qty": 60.07
     },
     {
-      "id": "r285",
+      "id": "r309",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2600,7 +2816,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r286",
+      "id": "r310",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2609,7 +2825,7 @@
       "qty": 68.53
     },
     {
-      "id": "r287",
+      "id": "r311",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2618,7 +2834,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r288",
+      "id": "r312",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2627,7 +2843,7 @@
       "qty": 72.1
     },
     {
-      "id": "r289",
+      "id": "r313",
       "building": "CI-20",
       "medium": "CO",
       "year": 2024,
@@ -2636,7 +2852,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r290",
+      "id": "r314",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2024,
@@ -2645,7 +2861,7 @@
       "qty": 81.98
     },
     {
-      "id": "r291",
+      "id": "r315",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2654,7 +2870,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r292",
+      "id": "r316",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2663,7 +2879,7 @@
       "qty": 73.43
     },
     {
-      "id": "r293",
+      "id": "r317",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2672,7 +2888,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r294",
+      "id": "r318",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2681,7 +2897,7 @@
       "qty": 71.58
     },
     {
-      "id": "r295",
+      "id": "r319",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2690,7 +2906,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r296",
+      "id": "r320",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2699,7 +2915,7 @@
       "qty": 75.46
     },
     {
-      "id": "r297",
+      "id": "r321",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2708,7 +2924,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r298",
+      "id": "r322",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2717,7 +2933,7 @@
       "qty": 72.22
     },
     {
-      "id": "r299",
+      "id": "r323",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2726,7 +2942,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r300",
+      "id": "r324",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2735,7 +2951,7 @@
       "qty": 75.48
     },
     {
-      "id": "r301",
+      "id": "r325",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2744,7 +2960,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r302",
+      "id": "r326",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2753,7 +2969,7 @@
       "qty": 69.41
     },
     {
-      "id": "r303",
+      "id": "r327",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2762,7 +2978,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r304",
+      "id": "r328",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2771,7 +2987,7 @@
       "qty": 69.88
     },
     {
-      "id": "r305",
+      "id": "r329",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2780,7 +2996,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r306",
+      "id": "r330",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2789,7 +3005,7 @@
       "qty": 68.61
     },
     {
-      "id": "r307",
+      "id": "r331",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2798,7 +3014,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r308",
+      "id": "r332",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2807,7 +3023,7 @@
       "qty": 65.12
     },
     {
-      "id": "r309",
+      "id": "r333",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2816,7 +3032,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r310",
+      "id": "r334",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2825,7 +3041,7 @@
       "qty": 72.34
     },
     {
-      "id": "r311",
+      "id": "r335",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2834,7 +3050,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r312",
+      "id": "r336",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2843,7 +3059,7 @@
       "qty": 74.42
     },
     {
-      "id": "r313",
+      "id": "r337",
       "building": "CI-20",
       "medium": "CO",
       "year": 2025,
@@ -2852,7 +3068,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r314",
+      "id": "r338",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2025,
@@ -2861,7 +3077,7 @@
       "qty": 83.72
     },
     {
-      "id": "r315",
+      "id": "r339",
       "building": "CI-20",
       "medium": "CO",
       "year": 2026,
@@ -2870,7 +3086,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r316",
+      "id": "r340",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2026,
@@ -2879,7 +3095,7 @@
       "qty": 75.02
     },
     {
-      "id": "r317",
+      "id": "r341",
       "building": "CI-20",
       "medium": "CO",
       "year": 2026,
@@ -2888,7 +3104,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r318",
+      "id": "r342",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2026,
@@ -2897,7 +3113,7 @@
       "qty": 66.81
     },
     {
-      "id": "r319",
+      "id": "r343",
       "building": "CI-20",
       "medium": "CO",
       "year": 2026,
@@ -2906,7 +3122,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r320",
+      "id": "r344",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2026,
@@ -2915,7 +3131,7 @@
       "qty": 81.01
     },
     {
-      "id": "r321",
+      "id": "r345",
       "building": "CI-20",
       "medium": "CO",
       "year": 2026,
@@ -2924,7 +3140,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r322",
+      "id": "r346",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2026,
@@ -2933,7 +3149,7 @@
       "qty": 78.53
     },
     {
-      "id": "r323",
+      "id": "r347",
       "building": "CI-20",
       "medium": "CO",
       "year": 2026,
@@ -2942,7 +3158,7 @@
       "qty": 1376.7
     },
     {
-      "id": "r324",
+      "id": "r348",
       "building": "CI-20",
       "medium": "CWU",
       "year": 2026,
@@ -2951,7 +3167,115 @@
       "qty": 73.69
     },
     {
-      "id": "r325",
+      "id": "r349",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2026,
+      "month": 6,
+      "gj": 0,
+      "qty": 1376.7
+    },
+    {
+      "id": "r350",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 6,
+      "gj": 17.86,
+      "qty": 68.35
+    },
+    {
+      "id": "r351",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2026,
+      "month": 7,
+      "gj": 0,
+      "qty": 1376.7
+    },
+    {
+      "id": "r352",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 7,
+      "gj": 15.61,
+      "qty": 57.02
+    },
+    {
+      "id": "r353",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2026,
+      "month": 8,
+      "gj": 0,
+      "qty": 1376.7
+    },
+    {
+      "id": "r354",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 8,
+      "gj": 14.69,
+      "qty": 54.55
+    },
+    {
+      "id": "r355",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2026,
+      "month": 9,
+      "gj": 8.73,
+      "qty": 1376.7
+    },
+    {
+      "id": "r356",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 9,
+      "gj": 16.01,
+      "qty": 57.22
+    },
+    {
+      "id": "r357",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2026,
+      "month": 10,
+      "gj": 32.73,
+      "qty": 1376.7
+    },
+    {
+      "id": "r358",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 10,
+      "gj": 18.97,
+      "qty": 67.83
+    },
+    {
+      "id": "r359",
+      "building": "CI-20",
+      "medium": "CO",
+      "year": 2026,
+      "month": 11,
+      "gj": 59.25,
+      "qty": 1376.7
+    },
+    {
+      "id": "r360",
+      "building": "CI-20",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 11,
+      "gj": 19.63,
+      "qty": 67.23
+    },
+    {
+      "id": "r361",
       "building": "CI-24",
       "medium": "CO",
       "year": 2021,
@@ -2960,7 +3284,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r326",
+      "id": "r362",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2021,
@@ -2969,7 +3293,7 @@
       "qty": 83
     },
     {
-      "id": "r327",
+      "id": "r363",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -2978,7 +3302,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r328",
+      "id": "r364",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -2987,7 +3311,7 @@
       "qty": 84.31
     },
     {
-      "id": "r329",
+      "id": "r365",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -2996,7 +3320,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r330",
+      "id": "r366",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3005,7 +3329,7 @@
       "qty": 76.85
     },
     {
-      "id": "r331",
+      "id": "r367",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3014,7 +3338,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r332",
+      "id": "r368",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3023,7 +3347,7 @@
       "qty": 91.18
     },
     {
-      "id": "r333",
+      "id": "r369",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3032,7 +3356,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r334",
+      "id": "r370",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3041,7 +3365,7 @@
       "qty": 85.04
     },
     {
-      "id": "r335",
+      "id": "r371",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3050,7 +3374,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r336",
+      "id": "r372",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3059,7 +3383,7 @@
       "qty": 73.8
     },
     {
-      "id": "r337",
+      "id": "r373",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3068,7 +3392,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r338",
+      "id": "r374",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3077,7 +3401,7 @@
       "qty": 76.29
     },
     {
-      "id": "r339",
+      "id": "r375",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3086,7 +3410,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r340",
+      "id": "r376",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3095,7 +3419,7 @@
       "qty": 76.3
     },
     {
-      "id": "r341",
+      "id": "r377",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3104,7 +3428,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r342",
+      "id": "r378",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3113,7 +3437,7 @@
       "qty": 71.03
     },
     {
-      "id": "r343",
+      "id": "r379",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3122,7 +3446,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r344",
+      "id": "r380",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3131,7 +3455,7 @@
       "qty": 67.6
     },
     {
-      "id": "r345",
+      "id": "r381",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3140,7 +3464,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r346",
+      "id": "r382",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3149,7 +3473,7 @@
       "qty": 76.44
     },
     {
-      "id": "r347",
+      "id": "r383",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3158,7 +3482,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r348",
+      "id": "r384",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3167,7 +3491,7 @@
       "qty": 75.67
     },
     {
-      "id": "r349",
+      "id": "r385",
       "building": "CI-24",
       "medium": "CO",
       "year": 2022,
@@ -3176,7 +3500,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r350",
+      "id": "r386",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2022,
@@ -3185,7 +3509,7 @@
       "qty": 82.72
     },
     {
-      "id": "r351",
+      "id": "r387",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3194,7 +3518,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r352",
+      "id": "r388",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3203,7 +3527,7 @@
       "qty": 80.24
     },
     {
-      "id": "r353",
+      "id": "r389",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3212,7 +3536,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r354",
+      "id": "r390",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3221,7 +3545,7 @@
       "qty": 74.59
     },
     {
-      "id": "r355",
+      "id": "r391",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3230,7 +3554,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r356",
+      "id": "r392",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3239,7 +3563,7 @@
       "qty": 83
     },
     {
-      "id": "r357",
+      "id": "r393",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3248,7 +3572,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r358",
+      "id": "r394",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3257,7 +3581,7 @@
       "qty": 81.93
     },
     {
-      "id": "r359",
+      "id": "r395",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3266,7 +3590,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r360",
+      "id": "r396",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3275,7 +3599,7 @@
       "qty": 85.53
     },
     {
-      "id": "r361",
+      "id": "r397",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3284,7 +3608,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r362",
+      "id": "r398",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3293,7 +3617,7 @@
       "qty": 76.22
     },
     {
-      "id": "r363",
+      "id": "r399",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3302,7 +3626,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r364",
+      "id": "r400",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3311,7 +3635,7 @@
       "qty": 71.66
     },
     {
-      "id": "r365",
+      "id": "r401",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3320,7 +3644,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r366",
+      "id": "r402",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3329,7 +3653,7 @@
       "qty": 66.17
     },
     {
-      "id": "r367",
+      "id": "r403",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3338,7 +3662,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r368",
+      "id": "r404",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3347,7 +3671,7 @@
       "qty": 67.59
     },
     {
-      "id": "r369",
+      "id": "r405",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3356,7 +3680,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r370",
+      "id": "r406",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3365,7 +3689,7 @@
       "qty": 80.59
     },
     {
-      "id": "r371",
+      "id": "r407",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3374,7 +3698,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r372",
+      "id": "r408",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3383,7 +3707,7 @@
       "qty": 78.04
     },
     {
-      "id": "r373",
+      "id": "r409",
       "building": "CI-24",
       "medium": "CO",
       "year": 2023,
@@ -3392,7 +3716,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r374",
+      "id": "r410",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2023,
@@ -3401,7 +3725,7 @@
       "qty": 83.24
     },
     {
-      "id": "r375",
+      "id": "r411",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3410,7 +3734,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r376",
+      "id": "r412",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3419,7 +3743,7 @@
       "qty": 82.19
     },
     {
-      "id": "r377",
+      "id": "r413",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3428,7 +3752,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r378",
+      "id": "r414",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3437,7 +3761,7 @@
       "qty": 75.65
     },
     {
-      "id": "r379",
+      "id": "r415",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3446,7 +3770,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r380",
+      "id": "r416",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3455,7 +3779,7 @@
       "qty": 79.21
     },
     {
-      "id": "r381",
+      "id": "r417",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3464,7 +3788,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r382",
+      "id": "r418",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3473,7 +3797,7 @@
       "qty": 78.83
     },
     {
-      "id": "r383",
+      "id": "r419",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3482,7 +3806,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r384",
+      "id": "r420",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3491,7 +3815,7 @@
       "qty": 78.8
     },
     {
-      "id": "r385",
+      "id": "r421",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3500,7 +3824,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r386",
+      "id": "r422",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3509,7 +3833,7 @@
       "qty": 71.28
     },
     {
-      "id": "r387",
+      "id": "r423",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3518,7 +3842,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r388",
+      "id": "r424",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3527,7 +3851,7 @@
       "qty": 70.4
     },
     {
-      "id": "r389",
+      "id": "r425",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3536,7 +3860,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r390",
+      "id": "r426",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3545,7 +3869,7 @@
       "qty": 67.35
     },
     {
-      "id": "r391",
+      "id": "r427",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3554,7 +3878,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r392",
+      "id": "r428",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3563,7 +3887,7 @@
       "qty": 66.87
     },
     {
-      "id": "r393",
+      "id": "r429",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3572,7 +3896,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r394",
+      "id": "r430",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3581,7 +3905,7 @@
       "qty": 68.66
     },
     {
-      "id": "r395",
+      "id": "r431",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3590,7 +3914,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r396",
+      "id": "r432",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3599,7 +3923,7 @@
       "qty": 71.35
     },
     {
-      "id": "r397",
+      "id": "r433",
       "building": "CI-24",
       "medium": "CO",
       "year": 2024,
@@ -3608,7 +3932,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r398",
+      "id": "r434",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2024,
@@ -3617,7 +3941,7 @@
       "qty": 81.97
     },
     {
-      "id": "r399",
+      "id": "r435",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3626,7 +3950,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r400",
+      "id": "r436",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3635,7 +3959,7 @@
       "qty": 73.8
     },
     {
-      "id": "r401",
+      "id": "r437",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3644,7 +3968,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r402",
+      "id": "r438",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3653,7 +3977,7 @@
       "qty": 64.46
     },
     {
-      "id": "r403",
+      "id": "r439",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3662,7 +3986,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r404",
+      "id": "r440",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3671,7 +3995,7 @@
       "qty": 69.27
     },
     {
-      "id": "r405",
+      "id": "r441",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3680,7 +4004,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r406",
+      "id": "r442",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3689,7 +4013,7 @@
       "qty": 68.4
     },
     {
-      "id": "r407",
+      "id": "r443",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3698,7 +4022,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r408",
+      "id": "r444",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3707,7 +4031,7 @@
       "qty": 72.45
     },
     {
-      "id": "r409",
+      "id": "r445",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3716,7 +4040,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r410",
+      "id": "r446",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3725,7 +4049,7 @@
       "qty": 60.49
     },
     {
-      "id": "r411",
+      "id": "r447",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3734,7 +4058,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r412",
+      "id": "r448",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3743,7 +4067,7 @@
       "qty": 72.51
     },
     {
-      "id": "r413",
+      "id": "r449",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3752,7 +4076,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r414",
+      "id": "r450",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3761,7 +4085,7 @@
       "qty": 74.35
     },
     {
-      "id": "r415",
+      "id": "r451",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3770,7 +4094,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r416",
+      "id": "r452",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3779,7 +4103,7 @@
       "qty": 71.27
     },
     {
-      "id": "r417",
+      "id": "r453",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3788,7 +4112,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r418",
+      "id": "r454",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3797,7 +4121,7 @@
       "qty": 75.28
     },
     {
-      "id": "r419",
+      "id": "r455",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3806,7 +4130,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r420",
+      "id": "r456",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3815,7 +4139,7 @@
       "qty": 72.56
     },
     {
-      "id": "r421",
+      "id": "r457",
       "building": "CI-24",
       "medium": "CO",
       "year": 2025,
@@ -3824,7 +4148,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r422",
+      "id": "r458",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2025,
@@ -3833,7 +4157,7 @@
       "qty": 82.53
     },
     {
-      "id": "r423",
+      "id": "r459",
       "building": "CI-24",
       "medium": "CO",
       "year": 2026,
@@ -3842,7 +4166,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r424",
+      "id": "r460",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2026,
@@ -3851,7 +4175,7 @@
       "qty": 75.47
     },
     {
-      "id": "r425",
+      "id": "r461",
       "building": "CI-24",
       "medium": "CO",
       "year": 2026,
@@ -3860,7 +4184,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r426",
+      "id": "r462",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2026,
@@ -3869,7 +4193,7 @@
       "qty": 67.68
     },
     {
-      "id": "r427",
+      "id": "r463",
       "building": "CI-24",
       "medium": "CO",
       "year": 2026,
@@ -3878,7 +4202,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r428",
+      "id": "r464",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2026,
@@ -3887,7 +4211,7 @@
       "qty": 74.95
     },
     {
-      "id": "r429",
+      "id": "r465",
       "building": "CI-24",
       "medium": "CO",
       "year": 2026,
@@ -3896,7 +4220,7 @@
       "qty": 1729.8
     },
     {
-      "id": "r430",
+      "id": "r466",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2026,
@@ -3905,7 +4229,7 @@
       "qty": 75.28
     },
     {
-      "id": "r431",
+      "id": "r467",
       "building": "CI-24",
       "medium": "CO",
       "year": 2026,
@@ -3914,13 +4238,121 @@
       "qty": 1729.8
     },
     {
-      "id": "r432",
+      "id": "r468",
       "building": "CI-24",
       "medium": "CWU",
       "year": 2026,
       "month": 5,
       "gj": 18.89,
       "qty": 72.9
+    },
+    {
+      "id": "r469",
+      "building": "CI-24",
+      "medium": "CO",
+      "year": 2026,
+      "month": 6,
+      "gj": 0,
+      "qty": 1729.8
+    },
+    {
+      "id": "r470",
+      "building": "CI-24",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 6,
+      "gj": 17.23,
+      "qty": 66.66
+    },
+    {
+      "id": "r471",
+      "building": "CI-24",
+      "medium": "CO",
+      "year": 2026,
+      "month": 7,
+      "gj": 0,
+      "qty": 1729.8
+    },
+    {
+      "id": "r472",
+      "building": "CI-24",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 7,
+      "gj": 17.2,
+      "qty": 73.24
+    },
+    {
+      "id": "r473",
+      "building": "CI-24",
+      "medium": "CO",
+      "year": 2026,
+      "month": 8,
+      "gj": 0,
+      "qty": 1729.8
+    },
+    {
+      "id": "r474",
+      "building": "CI-24",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 8,
+      "gj": 16.04,
+      "qty": 68.54
+    },
+    {
+      "id": "r475",
+      "building": "CI-24",
+      "medium": "CO",
+      "year": 2026,
+      "month": 9,
+      "gj": 7.9,
+      "qty": 1729.8
+    },
+    {
+      "id": "r476",
+      "building": "CI-24",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 9,
+      "gj": 16.68,
+      "qty": 68.43
+    },
+    {
+      "id": "r477",
+      "building": "CI-24",
+      "medium": "CO",
+      "year": 2026,
+      "month": 10,
+      "gj": 29.45,
+      "qty": 1729.8
+    },
+    {
+      "id": "r478",
+      "building": "CI-24",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 10,
+      "gj": 18.6,
+      "qty": 71.25
+    },
+    {
+      "id": "r479",
+      "building": "CI-24",
+      "medium": "CO",
+      "year": 2026,
+      "month": 11,
+      "gj": 62.94,
+      "qty": 1729.8
+    },
+    {
+      "id": "r480",
+      "building": "CI-24",
+      "medium": "CWU",
+      "year": 2026,
+      "month": 11,
+      "gj": 19.33,
+      "qty": 74.23
     }
   ],
   "prices": {
@@ -3977,7 +4409,13 @@
     "2026-02": 127.39,
     "2026-03": 127.39,
     "2026-04": 127.39,
-    "2026-05": 127.39
+    "2026-05": 127.39,
+    "2026-06": 127.39,
+    "2026-07": 127.39,
+    "2026-08": 127.39,
+    "2026-09": 127.39,
+    "2026-10": 127.39,
+    "2026-11": 127.39
   },
   "temps": {
     "2021-12": 1,
@@ -4033,7 +4471,13 @@
     "2026-02": 1.7,
     "2026-03": 7.7,
     "2026-04": 9.7,
-    "2026-05": 16.3
+    "2026-05": 16.3,
+    "2026-06": 21,
+    "2026-07": 20.7,
+    "2026-08": 21.7,
+    "2026-09": 16.1,
+    "2026-10": 11,
+    "2026-11": 4
   },
   "advances": {
     "CH-11|CO|2021-12": 1.49,
@@ -4091,6 +4535,12 @@
     "CH-11|CO|2026-04": 2.85,
     "CH-11|CO|2026-05": 2.85,
     "CH-11|CO|2026-06": 2.85,
+    "CH-11|CO|2026-07": 3.15,
+    "CH-11|CO|2026-08": 3.15,
+    "CH-11|CO|2026-09": 3.15,
+    "CH-11|CO|2026-10": 3.15,
+    "CH-11|CO|2026-11": 3.15,
+    "CH-11|CO|2026-12": 3.15,
     "CH-11|CWU|2021-12": 15.97,
     "CH-11|CWU|2022-01": 15.97,
     "CH-11|CWU|2022-02": 15.97,
@@ -4146,6 +4596,12 @@
     "CH-11|CWU|2026-04": 35.2,
     "CH-11|CWU|2026-05": 35.2,
     "CH-11|CWU|2026-06": 35.2,
+    "CH-11|CWU|2026-07": 35.2,
+    "CH-11|CWU|2026-08": 35.2,
+    "CH-11|CWU|2026-09": 35.2,
+    "CH-11|CWU|2026-10": 35.2,
+    "CH-11|CWU|2026-11": 35.2,
+    "CH-11|CWU|2026-12": 35.2,
     "CI-10|CO|2021-12": 1.49,
     "CI-10|CO|2022-01": 1.49,
     "CI-10|CO|2022-02": 1.49,
@@ -4201,6 +4657,12 @@
     "CI-10|CO|2026-04": 2.85,
     "CI-10|CO|2026-05": 2.85,
     "CI-10|CO|2026-06": 2.85,
+    "CI-10|CO|2026-07": 3.15,
+    "CI-10|CO|2026-08": 3.15,
+    "CI-10|CO|2026-09": 3.15,
+    "CI-10|CO|2026-10": 3.15,
+    "CI-10|CO|2026-11": 3.15,
+    "CI-10|CO|2026-12": 3.15,
     "CI-10|CWU|2021-12": 15.97,
     "CI-10|CWU|2022-01": 15.97,
     "CI-10|CWU|2022-02": 15.97,
@@ -4256,6 +4718,12 @@
     "CI-10|CWU|2026-04": 35.2,
     "CI-10|CWU|2026-05": 35.2,
     "CI-10|CWU|2026-06": 35.2,
+    "CI-10|CWU|2026-07": 35.2,
+    "CI-10|CWU|2026-08": 35.2,
+    "CI-10|CWU|2026-09": 35.2,
+    "CI-10|CWU|2026-10": 35.2,
+    "CI-10|CWU|2026-11": 35.2,
+    "CI-10|CWU|2026-12": 35.2,
     "CI-20|CO|2021-12": 1.49,
     "CI-20|CO|2022-01": 1.49,
     "CI-20|CO|2022-02": 1.49,
@@ -4311,6 +4779,12 @@
     "CI-20|CO|2026-04": 2.85,
     "CI-20|CO|2026-05": 2.85,
     "CI-20|CO|2026-06": 2.85,
+    "CI-20|CO|2026-07": 3.15,
+    "CI-20|CO|2026-08": 3.15,
+    "CI-20|CO|2026-09": 3.15,
+    "CI-20|CO|2026-10": 3.15,
+    "CI-20|CO|2026-11": 3.15,
+    "CI-20|CO|2026-12": 3.15,
     "CI-20|CWU|2021-12": 15.97,
     "CI-20|CWU|2022-01": 15.97,
     "CI-20|CWU|2022-02": 15.97,
@@ -4366,6 +4840,12 @@
     "CI-20|CWU|2026-04": 35.2,
     "CI-20|CWU|2026-05": 35.2,
     "CI-20|CWU|2026-06": 35.2,
+    "CI-20|CWU|2026-07": 35.2,
+    "CI-20|CWU|2026-08": 35.2,
+    "CI-20|CWU|2026-09": 35.2,
+    "CI-20|CWU|2026-10": 35.2,
+    "CI-20|CWU|2026-11": 35.2,
+    "CI-20|CWU|2026-12": 35.2,
     "CI-24|CO|2021-12": 1.49,
     "CI-24|CO|2022-01": 1.49,
     "CI-24|CO|2022-02": 1.49,
@@ -4421,6 +4901,12 @@
     "CI-24|CO|2026-04": 2.85,
     "CI-24|CO|2026-05": 2.85,
     "CI-24|CO|2026-06": 2.85,
+    "CI-24|CO|2026-07": 3.15,
+    "CI-24|CO|2026-08": 3.15,
+    "CI-24|CO|2026-09": 3.15,
+    "CI-24|CO|2026-10": 3.15,
+    "CI-24|CO|2026-11": 3.15,
+    "CI-24|CO|2026-12": 3.15,
     "CI-24|CWU|2021-12": 15.97,
     "CI-24|CWU|2022-01": 15.97,
     "CI-24|CWU|2022-02": 15.97,
@@ -4475,7 +4961,13 @@
     "CI-24|CWU|2026-03": 35.2,
     "CI-24|CWU|2026-04": 35.2,
     "CI-24|CWU|2026-05": 35.2,
-    "CI-24|CWU|2026-06": 35.2
+    "CI-24|CWU|2026-06": 35.2,
+    "CI-24|CWU|2026-07": 35.2,
+    "CI-24|CWU|2026-08": 35.2,
+    "CI-24|CWU|2026-09": 35.2,
+    "CI-24|CWU|2026-10": 35.2,
+    "CI-24|CWU|2026-11": 35.2,
+    "CI-24|CWU|2026-12": 35.2
   },
   "areas": {
     "CH-11": 1341,

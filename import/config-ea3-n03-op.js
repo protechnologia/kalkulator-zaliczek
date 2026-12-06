@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Config importu — SM Opole, węzeł EA3/N03 (grupa „OP").
+ * Config importu — SM Opole, grupa węzłów EA3/N03 („OP").
  * Ulice: Skautów Opolskich, Szarych Szeregów.  Budynków: 11.
  * Uruchom:  node import/build-import.js config-ea3-n03-op.js              (build + walidacja)
  *           node import/build-import.js config-ea3-n03-op.js --check       (sam preflight)
@@ -12,10 +12,10 @@ module.exports = {
   outFile: 'import-ea3-n03-op.json',
   root: 'C:/_GDrive/Dokumenty/eGIE/Wdrożenia/SM Opole/Dokumenty/Backup raportów miesiecznych',
   from: '2020-01',
-  to:   '2026-05',
-  carryAdvanceTo: '2026-06', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
+  to:   '2026-11',
+  carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
   validateAgainst: 'import-ea3-n03-op.json', // regresja: nowy build vs wersja na dysku (pomijane przy 1. buildzie)
-  mergedAdvances: true, // węzeł rozliczany WSPÓLNĄ stawką → M04 domyślnie „Łącznie (wszystkie budynki)"
+  mergedAdvances: true, // grupa rozliczana WSPÓLNĄ stawką → M04 domyślnie „Łącznie (wszystkie budynki)"
   sources: [
     {
       node: 'EA3/N03',

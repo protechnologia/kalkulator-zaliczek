@@ -49,8 +49,8 @@ docs/
   screenshot.png               zrzut ekranu (sekcja na końcu)
 import/
   build-import.js              silnik importera (parser xlsx + preflight + build); zob. import/README.md
-  config-<węzeł>-<grupa>.js    konfiguracje zadań (12 węzłów SM Opole)
-  import-<węzeł>-<grupa>.json  dane produkcyjne 12 węzłów (EA1…EA4, 2020/2021-2026) do wczytania
+  config-*.js                  konfiguracje zadań — po jednej na grupę węzłów (12 grup SM Opole)
+  import-*.json                dane produkcyjne 12 grup węzłów (EA1…EA4, 2020/2021-2026) do wczytania
 tests/
   hdd-selftest.js              samotest silnika sygnatury HDD (node tests/hdd-selftest.js)
 tools/

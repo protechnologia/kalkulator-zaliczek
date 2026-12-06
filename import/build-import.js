@@ -6,13 +6,13 @@
  *   node import/build-import.js <config> [--check]
  *     <config>   — ścieżka do configu, np. config-ea1-n01-gr.js (WYMAGANY; bez niego lista dostępnych)
  *     --check    — sam PREFLIGHT (mapowanie budynków + kotwice), bez zapisu pliku
- *   Konwencja nazw: config-<węzeł>-<grupa>.js (config-ea1-n01-gr.js, config-ea2-n01-br.js, …) — jeden plik per grupa/węzeł.
+ *   Konwencja nazw: config-<eaX-nYY>-<skrót>.js (config-ea1-n01-gr.js, config-ea2-n01-br.js, …) — jeden plik per grupa węzłów.
  *
  * Działa OFFLINE, bez zależności (własny mini-czytnik xlsx). Node tylko do tego skryptu;
  * aplikacja go nie referuje — wynik wczytuje się ręcznie w UI (Wczytaj).
  *
  * KLUCZOWE: identyfikator budynku (`id` w configu) to DOKŁADNA wartość z wiersza 13 raportu
- * (np. "4", "14a", "05") — różna per węzeł, alfanumeryczna, z lukami. Preflight wypisuje
+ * (np. "4", "14a", "05") — różna w każdej grupie węzłów, alfanumeryczna, z lukami. Preflight wypisuje
  * wszystkie dostępne id i PRZERYWA, gdy któregoś z Twoich brak (ochrona przed literówką).
  */
 const fs = require('fs'), zlib = require('zlib'), path = require('path');
@@ -31,18 +31,27 @@ const num=v=>{if(v===undefined||v===null)return null;const n=Number(v);return Nu
 const round2=x=>Math.round(x*100)/100;
 const round1=x=>Math.round(x*10)/10;
 function findRowByLabel(cells,cols,test){for(const ref in cells){if(!cols.includes(colLetter(ref)))continue;if(test(String(cells[ref])))return rowNum(ref);}return null;}
-// mapa id(R13)->kolumna; pomija "Razem"
+// mapa id(R13)->kolumna; pomija "Razem". UWAGA: id NIE jest unikalne w obrębie grupy węzłów —
+// np. EA3/N02 ma „Bat. Zoś. 3" i „Sz. Szer. 3" (oba R13=3, różne R12). Ta mapa nadpisuje
+// kolizje (ostatnia kolumna wygrywa) — używaj jej tylko gdy id na pewno unikalne. Do
+// rozróżniania budynków stosuj r13List + resolveCols (uwzględniają ulicę z R12).
 function r13Map(cells){const out={};for(const ref in cells){if(rowNum(ref)!==13)continue;const v=String(cells[ref]).trim();if(!v||/^razem$/i.test(v))continue;out[v]=colLetter(ref);}return out;}
+// pełna lista kolumn budynków: {id (R13), col, street (R12)}; pomija "Razem". Zachowuje
+// WSZYSTKIE kolumny, także o powtórzonym id — disambiguacja po ulicy w resolveCols.
+function r13List(cells){const out=[];for(const ref in cells){if(rowNum(ref)!==13)continue;const id=String(cells[ref]).trim();if(!id||/^razem$/i.test(id))continue;const col=colLetter(ref);out.push({id,col,street:cells[col+'12']!=null?String(cells[col+'12']).trim():''});}return out.sort((a,b)=>a.col<b.col?-1:a.col>b.col?1:0);}
+// kolumny pasujące do budynku: filtruj po id, a gdy >1 i podano b.street — zawęź ulicą (substring).
+// Zwraca tablicę (0 = brak, 1 = OK, >1 = niejednoznaczne → wołający zgłasza błąd).
+function resolveCols(list,b){let c=list.filter(e=>e.id===String(b.id));if(c.length>1&&b.street)c=c.filter(e=>e.street&&e.street.includes(b.street));return c;}
 // "Różnica" licznika: wiersz+2 (Różnica), fallback końcowy-początkowy (legalizacja → tekst w +0/+1)
 function meterDiff(cells,anchorRow,col){const v2=num(cells[col+(anchorRow+2)]);if(v2!==null)return v2;const v0=num(cells[col+anchorRow]),v1=num(cells[col+(anchorRow+1)]);if(v0!==null&&v1!==null)return v1-v0;return null;}
 
-// kotwice wspólne dla wszystkich węzłów ZWM/ECO (zweryfikowane: EA1/N01, EA2/N01, EA3/N03, EA4/N06)
+// kotwice wspólne dla wszystkich grup węzłów ZWM/ECO (zweryfikowane: EA1/N01, EA2/N01, EA3/N03, EA4/N06)
 function anchors(cells){
   return {
     pow:  findRowByLabel(cells,['C'], s=>s.includes('Powierzchnia budynku')),
     cwu:  findRowByLabel(cells,['B'], s=>s.includes('(LC2)')),       // +2 = Różnica CWU [GJ]
     co:   findRowByLabel(cells,['B'], s=>s.includes('(LC1-LC2)')),   // +2 = Różnica CO  [GJ]
-    // wodomierz zimnej wody: GR(EA1/N01) ma "(LC3)", pozostałe węzły "(W2)" — kotwiczymy po
+    // wodomierz zimnej wody: GR(EA1/N01) ma "(LC3)", pozostałe grupy "(W2)" — kotwiczymy po
     // wspólnym "wody zimn" (NIE łapie "Wodomierz uzupełnienia zładu CO"). +2 = Różnica woda [m3]
     woda: findRowByLabel(cells,['B'], s=>s.includes('wody zimn')),
     temp: findRowByLabel(cells,['C'], s=>s.includes('Średnia temperatura zewnętrzna')),
@@ -72,8 +81,8 @@ function reportPath(root,node,y,m){
   if(!fs.existsSync(dir))return null;
   const mm=String(m).padStart(2,'0');
   const sufNew=`_${y}_${mm}.xlsx`, sufOld=`${y}.${mm}.xlsx`;
-  // Katalog ZWM/EA<x> zawiera pliki WIELU węzłów (n01..n04) na ten sam miesiąc —
-  // filtruj po konkretnym węźle: nowy format „..._ea2_n02_...", stary „...-EA2-N02-...".
+  // Katalog ZWM/EA<x> zawiera pliki WIELU grup węzłów (n01..n04) na ten sam miesiąc —
+  // filtruj po konkretnej grupie: nowy format „..._ea2_n02_...", stary „...-EA2-N02-...".
   const tokNew=node.toLowerCase().replace(/\//g,'_'); // ea2_n02
   const tokOld=node.toLowerCase().replace(/\//g,'-'); // ea2-n02
   const files=fs.readdirSync(dir).filter(f=>{
@@ -103,22 +112,27 @@ function preflight(cfg){
     if(n==='__laczne__'){console.log('  ✗ Nazwa koliduje z sentinelem jednostki łącznej:',n);hard++;}
   }
   for(const src of cfg.sources){
-    console.log('\n— źródło: węzeł '+src.node+' —');
+    console.log('\n— źródło: grupa węzłów '+src.node+' —');
     for(const sm of sample){
       const f=reportPath(cfg.root,src.node,sm.y,sm.m);
       if(!f){console.log('  ['+sm.key+'] ✗ BRAK PLIKU w: '+reportDir(cfg.root,src.node,sm.y,sm.m));hard++;continue;}
       const cells=loadCells(f);
-      const map=r13Map(cells);
+      const list=r13List(cells);
       const a=anchors(cells);
       const missReq=Object.entries(a).filter(([k,v])=>v==null&&!OPTIONAL_ANCHORS.has(k)).map(([k])=>k);
       const missOpt=Object.entries(a).filter(([k,v])=>v==null&&OPTIONAL_ANCHORS.has(k)).map(([k])=>k);
-      console.log('  ['+sm.key+'] dostępne id w R13: '+Object.keys(map).map(id=>id+'→'+map[id]).join('  '));
+      console.log('  ['+sm.key+'] dostępne kolumny w R13: '+list.map(e=>e.col+'→id"'+e.id+'"'+(e.street?' ['+e.street+']':'')).join('  '));
+      // ostrzeż o powtórzonych id (wymagają pola `street` w configu do rozróżnienia)
+      const idCount={};list.forEach(e=>idCount[e.id]=(idCount[e.id]||0)+1);
+      const dupIds=Object.keys(idCount).filter(id=>idCount[id]>1);
+      if(dupIds.length)console.log('           ⚠ powtórzone id (rozróżnij polem street): '+dupIds.map(id=>'"'+id+'" ×'+idCount[id]).join(', '));
       if(missReq.length){console.log('           ✗ brak kotwic wymaganych: '+missReq.join(', '));hard++;}
       if(missOpt.length){console.log('           ⚠ brak kotwic opcjonalnych (stawki — pominę te miesiące): '+missOpt.join(', '));}
       for(const b of src.buildings){
-        const col=map[String(b.id)];
-        console.log('           '+(col?'✓':'✗')+' '+b.name+'  id="'+b.id+'"  → '+(col||'BRAK W RAPORCIE!'));
-        if(!col)hard++;
+        const cands=resolveCols(list,b);
+        if(cands.length===1){console.log('           ✓ '+b.name+'  id="'+b.id+'"'+(b.street?' ['+b.street+']':'')+'  → '+cands[0].col);}
+        else if(cands.length===0){console.log('           ✗ '+b.name+'  id="'+b.id+'"'+(b.street?' ['+b.street+']':'')+'  → BRAK W RAPORCIE!');hard++;}
+        else{console.log('           ✗ '+b.name+'  id="'+b.id+'"  → NIEJEDNOZNACZNE ('+cands.map(c=>c.col+(c.street?' ['+c.street+']':'')).join(', ')+') — dodaj `street` w configu');hard++;}
       }
     }
   }
@@ -141,7 +155,7 @@ function build(cfg){
       const f=reportPath(cfg.root,src.node,mo.y,mo.m);
       if(!f){issues.push(`${mo.key} [${src.node}]: BRAK PLIKU`);continue;}
       const cells=loadCells(f);
-      const map=r13Map(cells);
+      const list=r13List(cells);
       const a=anchors(cells);
       const missReq=Object.entries(a).filter(([k,v])=>v==null&&!OPTIONAL_ANCHORS.has(k)).map(([k])=>k);
       if(missReq.length) issues.push(`${mo.key} [${src.node}]: brak wymaganych kotwic: ${missReq.join(', ')}`);
@@ -152,8 +166,10 @@ function build(cfg){
         if(cv!==null){prices[mo.key]=round2(cv);priceSet=true;}
       }
       for(const b of src.buildings){
-        const col=map[String(b.id)];
-        if(!col){issues.push(`${mo.key} [${src.node}]: brak kolumny dla ${b.name} (id="${b.id}")`);continue;}
+        const cands=resolveCols(list,b);
+        if(cands.length===0){issues.push(`${mo.key} [${src.node}]: brak kolumny dla ${b.name} (id="${b.id}"${b.street?', street="'+b.street+'"':''})`);continue;}
+        if(cands.length>1){issues.push(`${mo.key} [${src.node}]: NIEJEDNOZNACZNE id="${b.id}" dla ${b.name} (${cands.map(c=>c.col).join(',')}) — dodaj street`);continue;}
+        const col=cands[0].col;
         if(a.temp!=null){const t=num(cells[col+a.temp]);if(t!==null)tCollect.push(t);}
         const area = a.pow!=null?num(cells[col+a.pow]):null;
         const coGj = a.co!=null?meterDiff(cells,a.co,col):null;
@@ -197,7 +213,7 @@ function build(cfg){
   const sortObj=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));
 
   const lastY=parseYM(cfg.to).y;
-  // Jednostka łączna w M04: węzły rozliczane WSPÓLNĄ stawką (kalkulator → Budynek = „Łącznie").
+  // Jednostka łączna w M04: grupy rozliczane WSPÓLNĄ stawką (kalkulator → Budynek = „Łącznie").
   // `mergedAdvances:true` w configu ustawia domyślny wybór M04 na sentinel P.MERGED ('__laczne__').
   // cfg.state.m04Building (jeśli podane) i tak ma pierwszeństwo (Object.assign niżej).
   const MERGED='__laczne__';
@@ -242,7 +258,7 @@ function main(){
   if(!cfgArg){
     const avail=fs.readdirSync(__dirname).filter(f=>/^config-.*\.js$/.test(f));
     console.log('⛔ Podaj config, np.:  node import/build-import.js config-ea1-n01-gr.js [--check]');
-    console.log('Dostępne configi:'+(avail.length?'\n  '+avail.join('\n  '):' (brak — utwórz config-<węzeł>-<grupa>.js)'));
+    console.log('Dostępne configi:'+(avail.length?'\n  '+avail.join('\n  '):' (brak — utwórz config-<eaX-nYY>-<skrót>.js)'));
     process.exit(1);
   }
   // config szukany najpierw w import/ (sama nazwa), potem jako podana ścieżka
@@ -276,4 +292,4 @@ function main(){
   if(cfg.validateAgainst){console.log();validate(out,refSnap,refLabel);}
 }
 if(require.main===module)main();
-else module.exports={loadCells,anchors,r13Map,colLetter,findRowByLabel,reportPath,reportDir,monthsBetween};
+else module.exports={loadCells,anchors,r13Map,r13List,resolveCols,colLetter,findRowByLabel,reportPath,reportDir,monthsBetween};

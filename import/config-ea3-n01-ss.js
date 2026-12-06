@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Config importu — SM Opole, węzeł EA3/N01 (grupa „SS").
+ * Config importu — SM Opole, grupa węzłów EA3/N01 („SS").
  * Ulice: Szarych Szeregów.  Budynków: 14.
  * Uruchom:  node import/build-import.js config-ea3-n01-ss.js              (build + walidacja)
  *           node import/build-import.js config-ea3-n01-ss.js --check       (sam preflight)
@@ -12,8 +12,8 @@ module.exports = {
   outFile: 'import-ea3-n01-ss.json',
   root: 'C:/_GDrive/Dokumenty/eGIE/Wdrożenia/SM Opole/Dokumenty/Backup raportów miesiecznych',
   from: '2020-01',
-  to:   '2026-05',
-  carryAdvanceTo: '2026-06', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
+  to:   '2026-11',
+  carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
   validateAgainst: 'import-ea3-n01-ss.json', // regresja: nowy build vs wersja na dysku (pomijane przy 1. buildzie)
   sources: [
     {

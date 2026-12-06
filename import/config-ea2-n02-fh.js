@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Config importu — SM Opole, węzeł EA2/N02 (grupa „FH").
+ * Config importu — SM Opole, grupa węzłów EA2/N02 („FH").
  * Ulice: Fieldorfa, Hubala.  Budynków: 8.
  * Uruchom:  node import/build-import.js config-ea2-n02-fh.js              (build + walidacja)
  *           node import/build-import.js config-ea2-n02-fh.js --check       (sam preflight)
@@ -12,8 +12,8 @@ module.exports = {
   outFile: 'import-ea2-n02-fh.json',
   root: 'C:/_GDrive/Dokumenty/eGIE/Wdrożenia/SM Opole/Dokumenty/Backup raportów miesiecznych',
   from: '2020-01',
-  to:   '2026-05',
-  carryAdvanceTo: '2026-06', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
+  to:   '2026-11',
+  carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
   validateAgainst: 'import-ea2-n02-fh.json', // regresja: nowy build vs wersja na dysku (pomijane przy 1. buildzie)
   sources: [
     {

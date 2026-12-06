@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Config importu — SM Opole, węzeł EA4/N03 (grupa „CC").
+ * Config importu — SM Opole, grupa węzłów EA4/N03 („CC").
  * Ulice: Chełmska, Cieszyńska.  Budynków: 4.
  * Uruchom:  node import/build-import.js config-ea4-n03-cc.js              (build + walidacja)
  *           node import/build-import.js config-ea4-n03-cc.js --check       (sam preflight)
@@ -12,10 +12,10 @@ module.exports = {
   outFile: 'import-ea4-n03-cc.json',
   root: 'C:/_GDrive/Dokumenty/eGIE/Wdrożenia/SM Opole/Dokumenty/Backup raportów miesiecznych',
   from: '2021-12', // EA4 — raporty dopiero od 2021.12 (krótsza historia)
-  to:   '2026-05',
-  carryAdvanceTo: '2026-06', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
+  to:   '2026-11',
+  carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
   validateAgainst: 'import-ea4-n03-cc.json', // regresja: nowy build vs wersja na dysku (pomijane przy 1. buildzie)
-  mergedAdvances: true, // węzeł rozliczany WSPÓLNĄ stawką → M04 domyślnie „Łącznie (wszystkie budynki)"
+  mergedAdvances: true, // grupa rozliczana WSPÓLNĄ stawką → M04 domyślnie „Łącznie (wszystkie budynki)"
   sources: [
     {
       node: 'EA4/N03',

@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Config importu — SM Opole, węzeł EA2/N01 (grupa „BR" = Bytnara Rudego + Hubala).
+ * Config importu — SM Opole, grupa węzłów EA2/N01 („BR" = Bytnara Rudego + Hubala).
  * Budynki: B. Rudego 14a…21b (8 szt.) + Hubala 17a, 17b (2 szt.) = 10.
  * Uruchom:  node import/build-import.js config-ea2-n01-br.js              (build + walidacja)
  *           node import/build-import.js config-ea2-n01-br.js --check       (sam preflight)
@@ -12,8 +12,8 @@ module.exports = {
   outFile: 'import-ea2-n01-br.json',
   root: 'C:/_GDrive/Dokumenty/eGIE/Wdrożenia/SM Opole/Dokumenty/Backup raportów miesiecznych',
   from: '2020-01', // raporty BR od 2020.01 (2018.01 to inny format „Okresowy raport" z innymi id — niekompatybilny)
-  to:   '2026-05',
-  carryAdvanceTo: '2026-06', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
+  to:   '2026-11',
+  carryAdvanceTo: '2026-12', // powiel ostatnią stawkę na trwający miesiąc bez raportu (odtwarzalność)
   validateAgainst: 'import-ea2-n01-br.json', // regresja: nowy build vs wersja na dysku (budynki wspólne)
   sources: [
     {
